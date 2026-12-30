@@ -1,5 +1,5 @@
 /* WIFIGATE Manager price calculator (marketing display only, USD before tax).
-   Prices follow the plan cards: $1.90 per system with a $1.90 monthly minimum,
+   Prices follow the plan cards: $2.49 per system with a $2.49 monthly minimum,
    the first three organizations free, then $1 per organization. */
 (() => {
   const card = document.querySelector("[data-manager-calculator]");
@@ -14,7 +14,7 @@
   const count = input => Math.max(0, Math.round(Number(input.value) || 0));
   const update = () => {
     const systems = count(inputs.systems), organizations = count(inputs.organizations);
-    const systemCents = Math.max(190, systems * 190), extra = Math.max(0, organizations - 3);
+    const systemCents = Math.max(249, systems * 249), extra = Math.max(0, organizations - 3);
     outputs.systems.textContent = String(systems);
     outputs.organizations.textContent = String(organizations);
     total.textContent = usd(systemCents + extra * 100);

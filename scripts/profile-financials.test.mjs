@@ -3,13 +3,13 @@ import assert from "node:assert/strict";
 import { monthlyEstimate, monthlyTotal, revenueTotal } from "../js/profile-financials.js";
 
 test("explicit administrator exemption zeros subscription amounts without changing quantities or Pay revenue",()=>{
- const original={kind:'monthly-estimate',currency:'USD',monthlyCents:190,lines:Object.fromEntries(['gates','dualControls','groups','organizations'].map((key,i)=>[key,{amountCents:i===0?190:0,quantity:2}]))};
+ const original={kind:'monthly-estimate',currency:'USD',monthlyCents:249,lines:Object.fromEntries(['gates','dualControls','groups','organizations'].map((key,i)=>[key,{amountCents:i===0?249:0,quantity:2}]))};
  const result=monthlyEstimate({financials:original,billingExempt:true});
  assert.equal(result.monthlyCents,0);
  assert.equal(result.lines.gates.quantity,2);
  assert.equal(result.lines.gates.amountCents,0);
- assert.equal(original.monthlyCents,190);
- assert.equal(monthlyEstimate({financials:original}).monthlyCents,190);
+ assert.equal(original.monthlyCents,249);
+ assert.equal(monthlyEstimate({financials:original}).monthlyCents,249);
 });
 const product = (values, currency = "USD") => ({ financials: {
   kind: "monthly-estimate", currency,
@@ -17,9 +17,9 @@ const product = (values, currency = "USD") => ({ financials: {
   monthlyCents: values.reduce((a, b) => a + b, 0),
 }});
 test("monthly costs sum separately; Pay revenue is never a subscription cost", () => {
-  const products = {host: product([600, 1200, 600, 0]), manager: product([190, 380, 0, 100]), pay: {financials: {kind: "revenue", revenue: {currency: "ILS", amountCents: 12550}}}};
+  const products = {host: product([600, 1200, 600, 0]), manager: product([249, 498, 0, 100]), pay: {financials: {kind: "revenue", revenue: {currency: "ILS", amountCents: 12550}}}};
   assert.equal(monthlyEstimate(products.host).monthlyCents, 2400);
-  assert.equal(monthlyTotal(products, "en"), "US$30.70");
+  assert.equal(monthlyTotal(products, "en"), "US$32.47");
   assert.match(revenueTotal(products.pay, "en"), /125\.50/);
 });
 test("missing, inconsistent and negative data stays unavailable instead of zero", () => {
@@ -40,18 +40,18 @@ test("a product without a plan adds no monthly fee, but an unavailable active es
 });
 
 test("blocked Host access does not hide an active Manager monthly estimate", () => {
-  assert.match(monthlyTotal({ host: { state: "blocked", financials: null }, manager: { ...product([190, 0, 0, 0]), state: "active" }, pay: { state: "no-plan" } }, "en"), /1\.90/);
+  assert.match(monthlyTotal({ host: { state: "blocked", financials: null }, manager: { ...product([249, 0, 0, 0]), state: "active" }, pay: { state: "no-plan" } }, "en"), /2\.49/);
 });
 
 test("a separate Roller Shutter line is part of the total; an estimate without it still adds up", () => {
-  const withRoller = product([190, 190, 0, 0]);
-  withRoller.financials.lines.rollerShutters = {amountCents: 190, quantity: 1};
-  withRoller.financials.monthlyCents += 190;
-  assert.equal(monthlyEstimate(withRoller).monthlyCents, 570);
-  const missing = product([190, 190, 0, 0]);
-  missing.financials.monthlyCents += 190;
+  const withRoller = product([249, 249, 0, 0]);
+  withRoller.financials.lines.rollerShutters = {amountCents: 249, quantity: 1};
+  withRoller.financials.monthlyCents += 249;
+  assert.equal(monthlyEstimate(withRoller).monthlyCents, 747);
+  const missing = product([249, 249, 0, 0]);
+  missing.financials.monthlyCents += 249;
   assert.equal(monthlyEstimate(missing), null);
-  assert.equal(monthlyEstimate(product([190, 190, 0, 0])).monthlyCents, 380);
+  assert.equal(monthlyEstimate(product([249, 249, 0, 0])).monthlyCents, 498);
   const negative = product([0, 0, 0, 0]);
   negative.financials.lines.rollerShutters = {amountCents: -1};
   assert.equal(monthlyEstimate(negative), null);

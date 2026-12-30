@@ -76,7 +76,7 @@ function sampleEstimate(amount) {
 }
 
 export function previewIdentity(selection, language) {
-  const financials = { manager: sampleEstimate(190), host: sampleEstimate(600) };
+  const financials = { manager: sampleEstimate(249), host: sampleEstimate(600) };
   return {
     user: { uid: "dashboard-preview-user", email: "example@example.test", displayName: previewCopy(language).sample, emailVerified: true },
     platformRole: null,

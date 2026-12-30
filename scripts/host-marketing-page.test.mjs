@@ -86,10 +86,10 @@ test("all 40 Manager locales supply the shared page layout with the Manager plan
     });
     // An active Manager subscription has a monthly minimum of one controller.
     // The Hebrew card states it as an asterisked small-print line instead of a feature.
-    for (const key of [manager.marketing.pricing.systemsFootnote ? "systemsFootnote" : "systemsF3", "note"]) assert.match(manager.marketing.pricing[key], /\$1\.90/, `${locale}: ${key} states the $1.90 minimum`);
+    for (const key of [manager.marketing.pricing.systemsFootnote ? "systemsFootnote" : "systemsF3", "note"]) assert.match(manager.marketing.pricing[key], /\$2\.49/, `${locale}: ${key} states the $2.49 minimum`);
     // The minimum and the sign-in link may sit in any question or step; the Hebrew copy leads with Auto Open and guests.
     const answers = Object.entries(manager.marketing.faq).filter(([key]) => /^a\d+$/.test(key)).map(([, text]) => text);
-    assert.ok(answers.some((text) => /\$1\.90/.test(text)), `${locale}: an answer states the $1.90 minimum`);
+    assert.ok(answers.some((text) => /\$2\.49/.test(text)), `${locale}: an answer states the $2.49 minimum`);
     const steps = ["s1x", "s2x", "s3x"].map((key) => manager.marketing.steps[key]).join(" ");
     assert.equal((steps.match(/\[\[/g) || []).length, 1, `${locale}: one sign-in link in the steps`);
     assert.equal((steps.match(/\]\]/g) || []).length, 1, `${locale}: one sign-in link in the steps`);
@@ -98,15 +98,15 @@ test("all 40 Manager locales supply the shared page layout with the Manager plan
   }
   const $ = cheerio.load(await fs.readFile(new URL("../templates/guest-invites-api.template.html", import.meta.url), "utf8"));
   installHostDetailShells($, "manager");
-  assert.deepEqual($(".wa-plan__amount").map((_, node) => $(node).text()).get(), ["$1.90", "$1"]);
+  assert.deepEqual($(".wa-plan__amount").map((_, node) => $(node).text()).get(), ["$2.49", "$1"]);
   assert.deepEqual($(".wa-chip").map((_, node) => $(node).attr("data-i18n")).get(), ["residential", "offices", "sports", "parking"].map(key => `guestInvites.marketing.audience.${key}`));
 });
 
 test("Manager prices distinct physical controllers, retaining the minimum and organization surcharge", () => {
-  assert.equal(managerMonthlyPrice(0, 0).totalCents, 190);
-  assert.equal(managerMonthlyPrice(1, 3).totalCents, 190);
-  assert.equal(managerMonthlyPrice(2, 3).totalCents, 380);
-  assert.equal(managerMonthlyPrice(2, 4).totalCents, 480);
+  assert.equal(managerMonthlyPrice(0, 0).totalCents, 249);
+  assert.equal(managerMonthlyPrice(1, 3).totalCents, 249);
+  assert.equal(managerMonthlyPrice(2, 3).totalCents, 498);
+  assert.equal(managerMonthlyPrice(2, 4).totalCents, 598);
 });
 
 test("all 40 published Manager pages follow the Hebrew structure with local links and prices", async () => {
@@ -124,13 +124,13 @@ test("all 40 published Manager pages follow the Hebrew structure with local link
     }
     assert.equal($("[data-manager-calculator]").attr("data-systems-line"), marketing.calculator.systemsLine, locale);
     assert.deepEqual(structure($), reference, locale);
-    assert.deepEqual($(".wa-plan__amount").toArray().map(element => $(element).text()), ["$1.90", "$1"], locale);
+    assert.deepEqual($(".wa-plan__amount").toArray().map(element => $(element).text()), ["$2.49", "$1"], locale);
     assert.equal($(".wa-tree__branch").length, 3, locale);
     assert.deepEqual($(".wa-tree__branch").toArray().map(element => $(element).find(".wa-tree__system").length), [12, 2, 3], locale);
     assert.equal($(".wa-tree__legend li").length, 2, locale);
     assert.equal($("[data-manager-calculator]").length, 1, locale);
-    assert.equal($("[data-calc-total]").text(), "$32.30", locale);
-    assert.match($("[data-manager-calculator]").attr("data-systems-line"), /\{n\}.*\$1\.90|\$1\.90.*\{n\}/u, locale);
+    assert.equal($("[data-calc-total]").text(), "$42.33", locale);
+    assert.match($("[data-manager-calculator]").attr("data-systems-line"), /\{n\}.*\$2\.49|\$2\.49.*\{n\}/u, locale);
     assert.match($("[data-manager-calculator]").attr("data-paid-organizations"), /\{n\}.*\$1|\$1.*\{n\}/u, locale);
     assert.equal($(".wa-calc__cta").attr("href"), pathFor(locale) + "#contact", locale);
     assert.equal($(".wa-spotlight").length, 3, locale);

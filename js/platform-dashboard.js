@@ -1035,10 +1035,10 @@ function pricingExplanation(product, category, exempt, estimate) {
         organizations: "אין תוספת חודשית עבור ארגונים ב־WIFIGATE Host. העלות נקבעת לפי מספר הבקרים השונים בחשבון.",
       },
       manager: {
-        gates: "כל בקר ייחודי עולה $1.90 לחודש, גם כשהוא מופיע בכמה קבוצות. המינימום לחשבון פעיל הוא $1.90 לחודש.",
-        dualControls: "פיקוד כפול כולל שני בקרים. במחיר של $1.90 לבקר, זוג מלא עולה $3.80 לחודש. בקר שמופיע גם בנפרד או בקבוצה נספר פעם אחת.",
-        rollerShutters: "החיוב הוא $1.90 לחודש לכל בקר ייחודי של התריס. תריס עם בקר אחד עולה $1.90 לחודש ותריס עם שני בקרים עולה $3.80.",
-        groups: "לקבוצה אין תעריף נפרד. כל בקר ייחודי בתוכה מחויב פעם אחת ב־$1.90 לחודש.",
+        gates: "כל בקר ייחודי עולה $2.49 לחודש, גם כשהוא מופיע בכמה קבוצות. המינימום לחשבון פעיל הוא $2.49 לחודש.",
+        dualControls: "פיקוד כפול כולל שני בקרים. במחיר של $2.49 לבקר, זוג מלא עולה $4.98 לחודש. בקר שמופיע גם בנפרד או בקבוצה נספר פעם אחת.",
+        rollerShutters: "החיוב הוא $2.49 לחודש לכל בקר ייחודי של התריס. תריס עם בקר אחד עולה $2.49 לחודש ותריס עם שני בקרים עולה $4.98.",
+        groups: "לקבוצה אין תעריף נפרד. כל בקר ייחודי בתוכה מחויב פעם אחת ב־$2.49 לחודש.",
         organizations: "שלושת הארגונים הפעילים הראשונים בבעלות החשבון כלולים. כל ארגון פעיל נוסף מוסיף $1 לחודש. מנהלי ארגון ללא חשבון לקוח אינם משלמים.",
       },
     },
@@ -1050,15 +1050,20 @@ function pricingExplanation(product, category, exempt, estimate) {
         organizations: "WIFIGATE Host has no monthly organization surcharge. Cost depends on the number of different controllers in the account.",
       },
       manager: {
-        gates: "Each unique controller costs $1.90 per month, even when listed in several groups. An active account has a $1.90 monthly minimum.",
-        dualControls: "Dual Control uses two controllers at $1.90 each, or $3.80 per month for the pair. Each controller counts once across standalone entries and groups.",
-        rollerShutters: "Each unique shutter controller costs $1.90 per month. A shutter with one controller costs $1.90 per month and one with two costs $3.80.",
-        groups: "Groups have no separate fee. Each unique controller costs $1.90 per month and counts once across groups.",
+        gates: "Each unique controller costs $2.49 per month, even when listed in several groups. An active account has a $2.49 monthly minimum.",
+        dualControls: "Dual Control uses two controllers at $2.49 each, or $4.98 per month for the pair. Each controller counts once across standalone entries and groups.",
+        rollerShutters: "Each unique shutter controller costs $2.49 per month. A shutter with one controller costs $2.49 per month and one with two costs $4.98.",
+        groups: "Groups have no separate fee. Each unique controller costs $2.49 per month and counts once across groups.",
         organizations: "The first three active account-owned organizations are included. Each additional organization adds $1/month. Organization administrators without a customer account do not pay.",
       },
     },
   };
-  const detail = workspaceDictionary(language, text.he, text.en)[product][category];
+  let detail = workspaceDictionary(language, text.he, text.en)[product][category];
+  // During a rollout, quote the unit rate the server used for this estimate.
+  const unit = product === "manager" && estimate?.unitCents;
+  if (unit > 0 && unit !== 249) detail = detail
+    .replaceAll("$4.98", () => "$" + (unit * 2 / 100).toFixed(2))
+    .replaceAll("$2.49", () => "$" + (unit / 100).toFixed(2));
   const explanation = language === "he"
     ? detail.replace(/\$\d+(?:\.\d+)?|\d+–\d+/g, value => `\u2066${value}\u2069`)
     : detail;

@@ -1,7 +1,7 @@
 // WIFIGATE Manager marketing copy (fi).
 export default {
   "metaTitle": "Sujuva kulku kaikkiin rakennuksiisi | WIFIGATE Manager",
-  "metaDescription": "Asukkaille automaattinen avaus, vieraille kutsu ovikoodin sijaan. Kaikki rakennukset yhdessä hallintapaneelissa. Huolto- ja taloyhtiöille. $1.90 kuukaudessa ohjainta kohden.",
+  "metaDescription": "Asukkaille automaattinen avaus, vieraille kutsu ovikoodin sijaan. Kaikki rakennukset yhdessä hallintapaneelissa. Huolto- ja taloyhtiöille. $2.49 kuukaudessa ohjainta kohden.",
   "marketing": {
     "hero": {
       "eyebrow": "WIFIGATE Manager",
@@ -55,7 +55,7 @@ export default {
       "systemsF2": null,
       "systemsF3": "Kesken kuukauden lisätty järjestelmä laskutetaan päivien mukaan",
       "systemsF4": "Ei vähimmäissopimuskautta",
-      "systemsFootnote": "* Kuukauden vähimmäisveloitus: $1.90, vaikka ”Omat järjestelmät” -osioon ei olisi liitetty yhtään järjestelmää.",
+      "systemsFootnote": "* Kuukauden vähimmäisveloitus: $2.49, vaikka ”Omat järjestelmät” -osioon ei olisi liitetty yhtään järjestelmää.",
       "organizationsName": "Organisaatiot",
       "organizationsPer": "kuukaudessa lisäorganisaatiota kohden",
       "organizationsRange": "Hallitsetko monia rakennuksia? Jaa ne organisaatioihin alueen tai asiakkaan mukaan. Jokaisella organisaatiolla on omat ylläpitäjänsä, jotka eivät pääse muihin organisaatioihin.",
@@ -65,7 +65,7 @@ export default {
       "organizationsF3": null,
       "organizationsF4": "Yksi tili, yksi lasku kuukaudessa",
       "planCta": "Ota yhteyttä",
-      "note": "Hinnat ovat Yhdysvaltain dollareina (USD). Aktiivisen kuukausitilauksen vähimmäisveloitus on $1.90 kuukaudessa, vaikka siihen ei olisi liitetty yhtään järjestelmää. Edellinen kuukausi veloitetaan yhdellä kertaa aina seuraavan kuukauden alussa, päivien mukaan laskettuna."
+      "note": "Hinnat ovat Yhdysvaltain dollareina (USD). Aktiivisen kuukausitilauksen vähimmäisveloitus on $2.49 kuukaudessa, vaikka siihen ei olisi liitetty yhtään järjestelmää. Edellinen kuukausi veloitetaan yhdellä kertaa aina seuraavan kuukauden alussa, päivien mukaan laskettuna."
     },
     "hierarchy": {
       "eyebrow": "Esimerkki organisaatioista ja järjestelmistä",
@@ -113,8 +113,8 @@ export default {
       "organizations": "Organisaatioiden määrä",
       "organizationsNote": "3 ensimmäistä organisaatiota maksutta",
       "per": "kuukaudessa",
-      "systemsLine": "Ohjaimet {n} × $1.90",
-      "minimumLine": "Kuukauden vähimmäisveloitus $1.90",
+      "systemsLine": "Ohjaimet {n} × $2.49",
+      "minimumLine": "Kuukauden vähimmäisveloitus $2.49",
       "freeOrganizations": "Organisaatiot sisältyvät maksutta",
       "paidOrganizations": "Lisäorganisaatiot: {n} × $1",
       "cta": "Ota yhteyttä"
@@ -167,9 +167,9 @@ export default {
       "q9": "Ovatko komennot suojattuja?",
       "a9": "Tiedot ja komennot kulkevat salatuissa yhteyksissä hallintapaneelin, palvelintemme ja ohjaimen välillä. Hallintapaneeliin kirjaudutaan Google- tai Apple-tilillä sekä vahvistuskoodilla.",
       "q10": "Miten kuukausiveloitus lasketaan?",
-      "a10": "$1.90 kuukaudessa ohjainta kohden\nKesken kuukauden lisätystä tai poistetusta järjestelmästä maksat vain niiltä päiviltä, joina se oli hallintapaneelissa\nYksi veloitus kunkin kuukauden alussa edelliseltä kuukaudelta\nHinnat ovat Yhdysvaltain dollareina",
+      "a10": "$2.49 kuukaudessa ohjainta kohden\nKesken kuukauden lisätystä tai poistetusta järjestelmästä maksat vain niiltä päiviltä, joina se oli hallintapaneelissa\nYksi veloitus kunkin kuukauden alussa edelliseltä kuukaudelta\nHinnat ovat Yhdysvaltain dollareina",
       "q11": "Onko käytössä vähimmäisveloitus?",
-      "a11": "Kyllä. Aktiivisen kuukausitilauksen vähimmäisveloitus on $1.90 kuukaudessa eli yhden ohjaimen hinta, vaikka siihen ei olisi liitetty yhtään järjestelmää. WIFIGATE-ohjain itsessään ei koskaan vaadi kuukausitilausta."
+      "a11": "Kyllä. Aktiivisen kuukausitilauksen vähimmäisveloitus on $2.49 kuukaudessa eli yhden ohjaimen hinta, vaikka siihen ei olisi liitetty yhtään järjestelmää. WIFIGATE-ohjain itsessään ei koskaan vaadi kuukausitilausta."
     },
     "cta": {
       "title": "Tarjoa asukkaillesi sujuva sisäänpääsy, jonka he huomaavat joka päivä",

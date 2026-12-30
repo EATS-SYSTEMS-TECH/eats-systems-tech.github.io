@@ -1,7 +1,7 @@
 // WIFIGATE Manager marketing copy (zh-Hans).
 export default {
   "metaTitle": "所有楼宇，顺畅通行 | WIFIGATE Manager",
-  "metaDescription": "住户自动开门，访客凭邀请进入，不再依赖门禁密码。一个控制台管理所有楼宇，适合楼宇维保公司和业委会。每台控制器每月 $1.90。",
+  "metaDescription": "住户自动开门，访客凭邀请进入，不再依赖门禁密码。一个控制台管理所有楼宇，适合楼宇维保公司和业委会。每台控制器每月 $2.49。",
   "marketing": {
     "hero": {
       "eyebrow": "WIFIGATE Manager",
@@ -55,7 +55,7 @@ export default {
       "systemsF2": null,
       "systemsF3": "月内新增的系统按天计费",
       "systemsF4": "无最短合约期限",
-      "systemsFootnote": "* 每月最低收费：$1.90，即使“我的系统”中没有关联任何系统。",
+      "systemsFootnote": "* 每月最低收费：$2.49，即使“我的系统”中没有关联任何系统。",
       "organizationsName": "组织",
       "organizationsPer": "每个额外组织每月",
       "organizationsRange": "管理的楼宇很多？可以按区域或客户划分为多个组织，每个组织有自己的管理员，且无权进入其他组织。",
@@ -65,7 +65,7 @@ export default {
       "organizationsF3": null,
       "organizationsF4": "一个账号，每月一张账单",
       "planCta": "联系我们",
-      "note": "价格以美元 (USD) 计。订阅有效期间，每月最低收费 $1.90，即使没有关联任何系统。每月初统一收取上个月的费用，按天计算。"
+      "note": "价格以美元 (USD) 计。订阅有效期间，每月最低收费 $2.49，即使没有关联任何系统。每月初统一收取上个月的费用，按天计算。"
     },
     "hierarchy": {
       "eyebrow": "组织与系统示例",
@@ -113,8 +113,8 @@ export default {
       "organizations": "组织数量",
       "organizationsNote": "前 3 个组织免费",
       "per": "每月",
-      "systemsLine": "{n} 台控制器 × $1.90",
-      "minimumLine": "每月最低收费 $1.90",
+      "systemsLine": "{n} 台控制器 × $2.49",
+      "minimumLine": "每月最低收费 $2.49",
       "freeOrganizations": "已包含的免费组织",
       "paidOrganizations": "{n} 个额外组织 × $1",
       "cta": "联系我们"
@@ -167,9 +167,9 @@ export default {
       "q9": "指令安全吗？",
       "a9": "控制台、我们的服务器和控制器之间的数据与指令，都通过加密连接传输。登录控制台需使用 Google 或 Apple 账号，并输入验证码。",
       "q10": "每月费用如何计算？",
-      "a10": "每台控制器每月 $1.90\n月内新增或移除的系统，只按其在控制台中的天数收费\n每月初统一收取上个月的费用\n价格以美元计",
+      "a10": "每台控制器每月 $2.49\n月内新增或移除的系统，只按其在控制台中的天数收费\n每月初统一收取上个月的费用\n价格以美元计",
       "q11": "有最低收费吗？",
-      "a11": "有。订阅有效期间，每月最低收费 $1.90，也就是一台控制器的价格，即使没有关联任何系统。WIFIGATE 控制器本身永远不需要订阅。"
+      "a11": "有。订阅有效期间，每月最低收费 $2.49，也就是一台控制器的价格，即使没有关联任何系统。WIFIGATE 控制器本身永远不需要订阅。"
     },
     "cta": {
       "title": "让您的住户，每天都能感受到进门的顺畅",

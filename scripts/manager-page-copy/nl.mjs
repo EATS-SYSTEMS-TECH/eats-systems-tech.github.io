@@ -1,7 +1,7 @@
 // WIFIGATE Manager marketing copy (nl).
 export default {
   "metaTitle": "Soepel naar binnen in al je gebouwen | WIFIGATE Manager",
-  "metaDescription": "Automatisch openen voor bewoners, uitnodiging i.p.v. intercomcode. Alle gebouwen in één dashboard. Voor onderhoudsbedrijven en VvE's. $1.90 per maand voor elke controller.",
+  "metaDescription": "Automatisch openen voor bewoners, uitnodiging i.p.v. intercomcode. Alle gebouwen in één dashboard. Voor onderhoudsbedrijven en VvE's. $2.49 per maand voor elke controller.",
   "marketing": {
     "hero": {
       "eyebrow": "WIFIGATE Manager",
@@ -55,7 +55,7 @@ export default {
       "systemsF2": null,
       "systemsF3": "Voor een systeem dat je halverwege de maand toevoegt, betaal je naar rato, per dag",
       "systemsF4": "Geen minimale looptijd",
-      "systemsFootnote": "* Minimumbedrag per maand: $1.90, ook als er geen systeem is gekoppeld onder ‘Mijn systemen’.",
+      "systemsFootnote": "* Minimumbedrag per maand: $2.49, ook als er geen systeem is gekoppeld onder ‘Mijn systemen’.",
       "organizationsName": "Organisaties",
       "organizationsPer": "per extra organisatie per maand",
       "organizationsRange": "Beheer je veel gebouwen? Verdeel ze per regio of klant over organisaties. Elke organisatie heeft eigen beheerders, zonder toegang tot de andere.",
@@ -65,7 +65,7 @@ export default {
       "organizationsF3": null,
       "organizationsF4": "Eén account, één factuur per maand",
       "planCta": "Neem contact op",
-      "note": "Prijzen in Amerikaanse dollar (USD). Voor een actief abonnement betaal je minimaal $1.90 per maand, ook zonder gekoppeld systeem. Aan het begin van elke maand volgt één afschrijving voor de vorige maand, berekend per dag."
+      "note": "Prijzen in Amerikaanse dollar (USD). Voor een actief abonnement betaal je minimaal $2.49 per maand, ook zonder gekoppeld systeem. Aan het begin van elke maand volgt één afschrijving voor de vorige maand, berekend per dag."
     },
     "hierarchy": {
       "eyebrow": "Voorbeeld van organisaties en systemen",
@@ -113,8 +113,8 @@ export default {
       "organizations": "Aantal organisaties",
       "organizationsNote": "De eerste 3 organisaties zijn gratis",
       "per": "per maand",
-      "systemsLine": "{n} controllers × $1.90",
-      "minimumLine": "Minimumbedrag per maand: $1.90",
+      "systemsLine": "{n} controllers × $2.49",
+      "minimumLine": "Minimumbedrag per maand: $2.49",
       "freeOrganizations": "Gratis inbegrepen organisaties",
       "paidOrganizations": "Extra organisaties: {n} × $1",
       "cta": "Neem contact op"
@@ -167,9 +167,9 @@ export default {
       "q9": "Zijn de opdrachten beveiligd?",
       "a9": "Gegevens en opdrachten gaan via versleutelde verbindingen tussen het dashboard, onze servers en de controller. Je logt in op het dashboard met Google of Apple, plus een verificatiecode.",
       "q10": "Hoe wordt het maandbedrag berekend?",
-      "a10": "$1.90 per maand voor elke controller\nVoor een systeem dat je halverwege de maand toevoegt of verwijdert, betaal je alleen voor de dagen waarop het in het dashboard stond\nEén afschrijving aan het begin van elke maand, voor de vorige maand\nPrijzen in Amerikaanse dollar",
+      "a10": "$2.49 per maand voor elke controller\nVoor een systeem dat je halverwege de maand toevoegt of verwijdert, betaal je alleen voor de dagen waarop het in het dashboard stond\nEén afschrijving aan het begin van elke maand, voor de vorige maand\nPrijzen in Amerikaanse dollar",
       "q11": "Is er een minimumbedrag?",
-      "a11": "Ja. Voor een actief abonnement betaal je minimaal $1.90 per maand, de prijs van één controller, ook zonder gekoppeld systeem. Voor de WIFIGATE-controller zelf heb je nooit een abonnement nodig."
+      "a11": "Ja. Voor een actief abonnement betaal je minimaal $2.49 per maand, de prijs van één controller, ook zonder gekoppeld systeem. Voor de WIFIGATE-controller zelf heb je nooit een abonnement nodig."
     },
     "cta": {
       "title": "Geef je bewoners een ingang waar ze elke dag plezier van hebben",

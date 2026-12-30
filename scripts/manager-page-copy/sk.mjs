@@ -1,7 +1,7 @@
 // WIFIGATE Manager marketing copy (sk).
 export default {
   "metaTitle": "Plynulý vstup do všetkých vašich budov | WIFIGATE Manager",
-  "metaDescription": "Obyvateľom automatické otváranie, hosťom pozvánky namiesto kódu od vchodu, všetky budovy v jednom paneli. Pre firmy na údržbu a spoločenstvá. $1.90 mesačne za každú riadiacu jednotku.",
+  "metaDescription": "Obyvateľom automatické otváranie, hosťom pozvánky namiesto kódu od vchodu, všetky budovy v jednom paneli. Pre firmy na údržbu a spoločenstvá. $2.49 mesačne za každú riadiacu jednotku.",
   "marketing": {
     "hero": {
       "eyebrow": "WIFIGATE Manager",
@@ -55,7 +55,7 @@ export default {
       "systemsF2": null,
       "systemsF3": "Systém pridaný počas mesiaca sa účtuje podľa počtu dní",
       "systemsF4": "Bez minimálnej doby viazanosti",
-      "systemsFootnote": "* Mesačné minimum: $1.90, aj keď v časti „Moje systémy“ nie je prepojený žiadny systém.",
+      "systemsFootnote": "* Mesačné minimum: $2.49, aj keď v časti „Moje systémy“ nie je prepojený žiadny systém.",
       "organizationsName": "Organizácie",
       "organizationsPer": "mesačne za každú ďalšiu organizáciu",
       "organizationsRange": "Spravujete veľa budov? Rozdeľte ich do organizácií podľa oblasti alebo klienta. Každá má vlastných správcov, ktorí nemajú prístup k ostatným.",
@@ -65,7 +65,7 @@ export default {
       "organizationsF3": null,
       "organizationsF4": "Jeden účet, jedna faktúra mesačne",
       "planCta": "Kontaktujte nás",
-      "note": "Ceny sú v amerických dolároch (USD). Pri aktívnom predplatnom sa účtuje najmenej $1.90 mesačne, aj keď nie je prepojený žiadny systém. Účtujeme raz mesačne, vždy na začiatku mesiaca za predchádzajúci mesiac, podľa počtu dní."
+      "note": "Ceny sú v amerických dolároch (USD). Pri aktívnom predplatnom sa účtuje najmenej $2.49 mesačne, aj keď nie je prepojený žiadny systém. Účtujeme raz mesačne, vždy na začiatku mesiaca za predchádzajúci mesiac, podľa počtu dní."
     },
     "hierarchy": {
       "eyebrow": "Príklad organizácií a systémov",
@@ -113,8 +113,8 @@ export default {
       "organizations": "Počet organizácií",
       "organizationsNote": "Prvé 3 organizácie sú zadarmo",
       "per": "mesačne",
-      "systemsLine": "Riadiace jednotky {n} × $1.90",
-      "minimumLine": "Mesačné minimum: $1.90",
+      "systemsLine": "Riadiace jednotky {n} × $2.49",
+      "minimumLine": "Mesačné minimum: $2.49",
       "freeOrganizations": "Organizácie zahrnuté zadarmo",
       "paidOrganizations": "Ďalšie organizácie: {n} × $1",
       "cta": "Kontaktujte nás"
@@ -167,9 +167,9 @@ export default {
       "q9": "Sú príkazy zabezpečené?",
       "a9": "Údaje a príkazy sa medzi ovládacím panelom, našimi servermi a riadiacou jednotkou prenášajú šifrovanými spojeniami. Do ovládacieho panela sa prihlasujete cez Google alebo Apple a navyše zadávate overovací kód.",
       "q10": "Ako sa počíta mesačná platba?",
-      "a10": "$1.90 mesačne za každú riadiacu jednotku\nZa systém pridaný alebo odobratý počas mesiaca platíte len za dni, keď bol v ovládacom paneli\nJedna platba na začiatku každého mesiaca za predchádzajúci mesiac\nCeny sú v amerických dolároch",
+      "a10": "$2.49 mesačne za každú riadiacu jednotku\nZa systém pridaný alebo odobratý počas mesiaca platíte len za dni, keď bol v ovládacom paneli\nJedna platba na začiatku každého mesiaca za predchádzajúci mesiac\nCeny sú v amerických dolároch",
       "q11": "Účtuje sa minimálny poplatok?",
-      "a11": "Áno. Pri aktívnom predplatnom sa účtuje najmenej $1.90 mesačne, teda cena jednej riadiacej jednotky, aj keď nie je prepojený žiadny systém. Samotná riadiaca jednotka WIFIGATE predplatné nikdy nepotrebuje."
+      "a11": "Áno. Pri aktívnom predplatnom sa účtuje najmenej $2.49 mesačne, teda cena jednej riadiacej jednotky, aj keď nie je prepojený žiadny systém. Samotná riadiaca jednotka WIFIGATE predplatné nikdy nepotrebuje."
     },
     "cta": {
       "title": "Doprajte svojim obyvateľom vstup, ktorý ocenia každý deň",

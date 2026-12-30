@@ -7,9 +7,9 @@ const estimate = {
   kind: "monthly-estimate",
   currency: "USD",
   physicalGates: 1,
-  monthlyCents: 190,
+  monthlyCents: 249,
   lines: {
-    gates: { amountCents: 190 },
+    gates: { amountCents: 249 },
     dualControls: { amountCents: 0 },
     groups: { amountCents: 0 },
     organizations: { amountCents: 0 },
@@ -37,7 +37,7 @@ const admin = {
 test("explicit global admin exemption is free even in Manager filtering, while legacy revenue is withheld",async t=>{
  const {origin,browser}=await startSite(t);const f=await scenario(browser,admin);t.after(()=>f.context.close());
  await f.context.route('**/api/v1/platform/directory?*',r=>r.fulfill({json:{counts:{admins:1,users:0,total:1},productCounts:{host:1,pay:1,manager:1},items:[{...customer,role:'admin',billingExempt:true}],nextCursor:null}}));
- await f.context.route('**/api/v1/platform/directory/financials?*',r=>r.fulfill({json:{complete:true,totals:[{currency:'USD',amountCents:190}],unknownAccounts:0}}));
+ await f.context.route('**/api/v1/platform/directory/financials?*',r=>r.fulfill({json:{complete:true,totals:[{currency:'USD',amountCents:249}],unknownAccounts:0}}));
  await f.page.goto(origin+'/dashboard/platform/?product=manager&lang=he');
  await f.page.locator('.platform-admin-person-summary').waitFor();
  assert.match(await f.page.locator('.platform-admin-person-price').innerText(),/ללא עלות/);
@@ -227,7 +227,7 @@ test("a delayed revenue response cannot overwrite the newest product filter", as
       return route.fulfill({
         json: {
           totals: [
-            { currency: "USD", amountCents: product === "host" ? 9000 : 190 },
+            { currency: "USD", amountCents: product === "host" ? 9000 : 249 },
           ],
           complete: true,
           billingPolicy: "subscription-owners-v2", unknownAccounts: 0,
@@ -255,7 +255,7 @@ test("a delayed revenue response cannot overwrite the newest product filter", as
   await oldResponse;
   assert.match(
     await page.locator(".platform-admin-revenue .founder-value").textContent(),
-    /1\.90/,
+    /2\.49/,
   );
 });
 async function directory(context) {
@@ -273,7 +273,7 @@ async function directory(context) {
   );
 }
 
-test("the closed user card shows Manager 1.90 and revenue covers all matching pages, filters and currencies", async (t) => {
+test("the closed user card shows Manager 2.49 and revenue covers all matching pages, filters and currencies", async (t) => {
   const { origin, browser } = await startSite(t);
   const { page, context, errors } = await scenario(browser, admin);
   t.after(() => context.close());
@@ -288,7 +288,7 @@ test("the closed user card shows Manager 1.90 and revenue covers all matching pa
         totals: [
           {
             currency: "USD",
-            amountCents: params.get("product") === "host" ? 0 : 2280,
+            amountCents: params.get("product") === "host" ? 0 : 2988,
           },
         ],
         accounts: 12,
@@ -302,7 +302,7 @@ test("the closed user card shows Manager 1.90 and revenue covers all matching pa
   await page.locator(".platform-admin-person-summary").waitFor();
   assert.match(
     await page.locator(".platform-admin-person-price").textContent(),
-    /1\.90/,
+    /2\.49/,
   );
   assert.equal(
     await page.locator(".directory-drawer").isVisible(),
@@ -311,7 +311,7 @@ test("the closed user card shows Manager 1.90 and revenue covers all matching pa
   await page.locator('.platform-admin-revenue[aria-busy="false"]').waitFor();
   assert.match(
     await page.locator(".platform-admin-revenue .founder-value").textContent(),
-    /22\.80/,
+    /29\.88/,
   );
   if (process.env.WIFIGATE_ADMIN_UX_SCREENSHOTS) {
     for (const width of [390, 1440]) {
@@ -458,7 +458,7 @@ test("incomplete revenue is never shown as a full total and retry keeps the same
   await context.route("**/api/v1/platform/directory/financials?*", (route) =>
     route.fulfill({
       json: {
-        totals: [{ currency: "USD", amountCents: 190 }],
+        totals: [{ currency: "USD", amountCents: 249 }],
         billingPolicy: "subscription-owners-v2", unknownAccounts: 1,
         complete: false,
       },
@@ -483,7 +483,7 @@ test("incomplete revenue is never shown as a full total and retry keeps the same
   );
   assert.match(
     await page.locator(".directory-revenue-status").textContent(),
-    /1\.90.*1 accounts/,
+    /2\.49.*1 accounts/,
   );
   await page.locator(".platform-admin-invite").click();
   const modal = page.locator(".platform-access-dialog");

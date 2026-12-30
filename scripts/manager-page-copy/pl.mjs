@@ -1,7 +1,7 @@
 // WIFIGATE Manager marketing copy (pl).
 export default {
   "metaTitle": "Wygodne wejście do wszystkich budynków | WIFIGATE Manager",
-  "metaDescription": "Automatyczne otwieranie dla mieszkańców, zaproszenia zamiast kodu do domofonu, jeden panel na wszystkie budynki. Dla zarządców i wspólnot. $1.90 miesięcznie za każdy sterownik.",
+  "metaDescription": "Automatyczne otwieranie dla mieszkańców, zaproszenia zamiast kodu do domofonu, jeden panel na wszystkie budynki. Dla zarządców i wspólnot. $2.49 miesięcznie za każdy sterownik.",
   "marketing": {
     "hero": {
       "eyebrow": "WIFIGATE Manager",
@@ -55,7 +55,7 @@ export default {
       "systemsF2": null,
       "systemsF3": "System dodany w trakcie miesiąca rozliczamy co do dnia",
       "systemsF4": "Bez minimalnego okresu umowy",
-      "systemsFootnote": "* Minimum miesięczne: $1.90, także gdy w sekcji „Moje systemy” nie ma żadnego połączonego systemu.",
+      "systemsFootnote": "* Minimum miesięczne: $2.49, także gdy w sekcji „Moje systemy” nie ma żadnego połączonego systemu.",
       "organizationsName": "Organizacje",
       "organizationsPer": "miesięcznie za każdą dodatkową organizację",
       "organizationsRange": "Zarządzasz wieloma budynkami? Podziel je na organizacje według obszaru lub klienta. Każda ma własnych administratorów, bez dostępu do pozostałych.",
@@ -65,7 +65,7 @@ export default {
       "organizationsF3": null,
       "organizationsF4": "Jedno konto, jedna faktura miesięcznie",
       "planCta": "Porozmawiaj z nami",
-      "note": "Ceny w dolarach amerykańskich (USD). Za aktywny abonament płacisz co najmniej $1.90 miesięcznie, także bez połączonego systemu. Jedna opłata na początku każdego miesiąca, za poprzedni miesiąc, liczona co do dnia."
+      "note": "Ceny w dolarach amerykańskich (USD). Za aktywny abonament płacisz co najmniej $2.49 miesięcznie, także bez połączonego systemu. Jedna opłata na początku każdego miesiąca, za poprzedni miesiąc, liczona co do dnia."
     },
     "hierarchy": {
       "eyebrow": "Przykład organizacji i systemów",
@@ -113,8 +113,8 @@ export default {
       "organizations": "Liczba organizacji",
       "organizationsNote": "Pierwsze 3 organizacje są bezpłatne",
       "per": "miesięcznie",
-      "systemsLine": "Sterowniki {n} × $1.90",
-      "minimumLine": "Minimum miesięczne: $1.90",
+      "systemsLine": "Sterowniki {n} × $2.49",
+      "minimumLine": "Minimum miesięczne: $2.49",
       "freeOrganizations": "Organizacje bezpłatne",
       "paidOrganizations": "Dodatkowe organizacje: {n} × $1",
       "cta": "Porozmawiaj z nami"
@@ -167,9 +167,9 @@ export default {
       "q9": "Czy polecenia są zabezpieczone?",
       "a9": "Dane i polecenia są przesyłane szyfrowanymi połączeniami między panelem, naszymi serwerami i sterownikiem. Do panelu logujesz się przez Google lub Apple, a dodatkowo podajesz kod weryfikacyjny.",
       "q10": "Jak obliczana jest miesięczna opłata?",
-      "a10": "$1.90 miesięcznie za każdy sterownik\nZa system dodany lub usunięty w trakcie miesiąca płacisz tylko za dni, w których był w panelu\nJedna opłata na początku każdego miesiąca, za poprzedni miesiąc\nCeny w dolarach amerykańskich",
+      "a10": "$2.49 miesięcznie za każdy sterownik\nZa system dodany lub usunięty w trakcie miesiąca płacisz tylko za dni, w których był w panelu\nJedna opłata na początku każdego miesiąca, za poprzedni miesiąc\nCeny w dolarach amerykańskich",
       "q11": "Czy jest opłata minimalna?",
-      "a11": "Tak. Za aktywny abonament płacisz co najmniej $1.90 miesięcznie, czyli tyle, ile kosztuje jeden sterownik, także bez połączonego systemu. Sam sterownik WIFIGATE nigdy nie wymaga abonamentu."
+      "a11": "Tak. Za aktywny abonament płacisz co najmniej $2.49 miesięcznie, czyli tyle, ile kosztuje jeden sterownik, także bez połączonego systemu. Sam sterownik WIFIGATE nigdy nie wymaga abonamentu."
     },
     "cta": {
       "title": "Daj mieszkańcom wygodne wejście, które docenią każdego dnia",

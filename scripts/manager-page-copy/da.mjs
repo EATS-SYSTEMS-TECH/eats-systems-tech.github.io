@@ -1,7 +1,7 @@
 // WIFIGATE Manager marketing copy (da).
 export default {
   "metaTitle": "Ubesværet adgang i alle dine bygninger | WIFIGATE Manager",
-  "metaDescription": "Automatisk åbning til beboere, gæsteinvitationer i stedet for dørkoder, alle bygninger i ét dashboard. Til servicefirmaer og bestyrelser. $1.90 pr. måned for hver styreenhed.",
+  "metaDescription": "Automatisk åbning til beboere, gæsteinvitationer i stedet for dørkoder, alle bygninger i ét dashboard. Til servicefirmaer og bestyrelser. $2.49 pr. måned for hver styreenhed.",
   "marketing": {
     "hero": {
       "eyebrow": "WIFIGATE Manager",
@@ -55,7 +55,7 @@ export default {
       "systemsF2": null,
       "systemsF3": "Et system, der tilføjes midt i måneden, afregnes pr. dag",
       "systemsF4": "Ingen bindingsperiode",
-      "systemsFootnote": "* Månedligt minimum: $1.90, også hvis der ikke er knyttet et system til »Mine systemer«.",
+      "systemsFootnote": "* Månedligt minimum: $2.49, også hvis der ikke er knyttet et system til »Mine systemer«.",
       "organizationsName": "Organisationer",
       "organizationsPer": "pr. ekstra organisation pr. måned",
       "organizationsRange": "Administrerer du mange bygninger? Fordel dem i organisationer efter område eller kunde. Hver organisation har sine egne administratorer, som ikke har adgang til de andre.",
@@ -65,7 +65,7 @@ export default {
       "organizationsF3": null,
       "organizationsF4": "Én konto, én faktura om måneden",
       "planCta": "Kontakt os",
-      "note": "Priserne er i amerikanske dollars (USD). For et aktivt abonnement betaler du mindst $1.90 pr. måned, også hvis der ikke er tilknyttet et system. Vi opkræver én gang i starten af hver måned for den foregående måned, beregnet pr. dag."
+      "note": "Priserne er i amerikanske dollars (USD). For et aktivt abonnement betaler du mindst $2.49 pr. måned, også hvis der ikke er tilknyttet et system. Vi opkræver én gang i starten af hver måned for den foregående måned, beregnet pr. dag."
     },
     "hierarchy": {
       "eyebrow": "Eksempel på organisationer og systemer",
@@ -113,8 +113,8 @@ export default {
       "organizations": "Antal organisationer",
       "organizationsNote": "De første 3 organisationer er gratis",
       "per": "pr. måned",
-      "systemsLine": "{n} styreenheder × $1.90",
-      "minimumLine": "Månedligt minimum: $1.90",
+      "systemsLine": "{n} styreenheder × $2.49",
+      "minimumLine": "Månedligt minimum: $2.49",
       "freeOrganizations": "Organisationer inkluderet gratis",
       "paidOrganizations": "{n} ekstra organisationer × $1",
       "cta": "Kontakt os"
@@ -167,9 +167,9 @@ export default {
       "q9": "Er kommandoerne sikre?",
       "a9": "Data og kommandoer sendes via krypterede forbindelser mellem dashboardet, vores servere og controlleren. Du logger ind på dashboardet med Google eller Apple og en bekræftelseskode.",
       "q10": "Hvordan beregnes den månedlige betaling?",
-      "a10": "$1.90 pr. måned for hver styreenhed\nFor et system, der tilføjes eller fjernes midt i måneden, betaler du kun for de dage, det var i dashboardet\nVi opkræver én gang i starten af hver måned for den foregående måned\nPriserne er i amerikanske dollars",
+      "a10": "$2.49 pr. måned for hver styreenhed\nFor et system, der tilføjes eller fjernes midt i måneden, betaler du kun for de dage, det var i dashboardet\nVi opkræver én gang i starten af hver måned for den foregående måned\nPriserne er i amerikanske dollars",
       "q11": "Er der et minimumsbeløb?",
-      "a11": "Ja. For et aktivt abonnement betaler du mindst $1.90 pr. måned, svarende til prisen for én styreenhed, også hvis der ikke er tilknyttet et system. Selve WIFIGATE-controlleren kræver aldrig abonnement."
+      "a11": "Ja. For et aktivt abonnement betaler du mindst $2.49 pr. måned, svarende til prisen for én styreenhed, også hvis der ikke er tilknyttet et system. Selve WIFIGATE-controlleren kræver aldrig abonnement."
     },
     "cta": {
       "title": "Giv dine beboere en indgang, hvor de mærker forskellen hver dag",

@@ -43,8 +43,8 @@ const PRODUCTS = {
   manager: {
     label: "WIFIGATE Manager", featured: "systems", badge: "One simple price", crestAt: "start",
     offers: [
-      { key: "systems", crest: "systems", name: "Controllers", amount: "$1.90", per: "/ controller / month", translated: true, description: "Each distinct physical controller on your dashboard.", range: "A Dual Control pair counts as 2 controllers. A roller shutter powered by a single controller would count as 1.",
-        features: ["Each physical controller counts once, even in several groups", "Groups have no separate fee", "Monthly minimum of $1.90, even with no linked system", "Controllers added mid-month are billed by the day"] },
+      { key: "systems", crest: "systems", name: "Controllers", amount: "$2.49", per: "/ controller / month", translated: true, description: "Each distinct physical controller on your dashboard.", range: "A Dual Control pair counts as 2 controllers. A roller shutter powered by a single controller would count as 1.",
+        features: ["Each physical controller counts once, even in several groups", "Groups have no separate fee", "Monthly minimum of $2.49, even with no linked system", "Controllers added mid-month are billed by the day"] },
       { key: "organizations", crest: "organizations", name: "Organizations", amount: "$1", per: "/ extra organization / month", translated: true, description: "Run separate buildings, clients or companies under one account.", range: "First 3 organizations free",
         features: ["3 free organizations in every account", "$1 per month for each additional organization", "Organization admins do not pay", "One account, one monthly invoice"] },
     ],
@@ -210,11 +210,11 @@ export function installManagerHierarchy($, copy) {
 
 // Manager price calculator, placed right before the questions. The markup is
 // complete with the default values; js/manager-calculator.js updates it as the
-// sliders move. The systems input counts unique physical controllers at $1.90 each, with a $1.90
+// sliders move. The systems input counts unique physical controllers at $2.49 each, with a $2.49
 // monthly minimum, three free organizations, then $1 per organization.
 export const CALCULATOR_DEFAULTS = { systems: 17, organizations: 2, maxSystems: 200, maxOrganizations: 30 };
 export function managerMonthlyPrice(systems, organizations) {
-  const systemCents = Math.max(190, systems * 190), organizationCents = Math.max(0, organizations - 3) * 100;
+  const systemCents = Math.max(249, systems * 249), organizationCents = Math.max(0, organizations - 3) * 100;
   return { systemCents, organizationCents, totalCents: systemCents + organizationCents };
 }
 const usd = cents => `$${(cents / 100).toFixed(2)}`;
@@ -254,7 +254,7 @@ export function installManagerCalculator($, copy, { contactHref, assetPrefix = "
     "data-free-organizations": text("freeOrganizations"), "data-paid-organizations": text("paidOrganizations") }, [controls, total]);
   const section = node($, "section", { class: "section wa-calc", "aria-labelledby": id }, [node($, "div", { class: "container" }, [head, card])]);
   questions.before(node($, "div", { class: "wa-page host-marketing-calculator" }, [section]));
-  $("head").append(node($, "script", { type: "module", src: `${assetPrefix}js/manager-calculator.js?v=20261129a` }));
+  $("head").append(node($, "script", { type: "module", src: `${assetPrefix}js/manager-calculator.js?v=20261231price249` }));
   return true;
 }
 

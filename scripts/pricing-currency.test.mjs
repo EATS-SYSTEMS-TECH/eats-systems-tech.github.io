@@ -14,12 +14,12 @@ test('currency defaults and future mapping cover every published language', () =
 });
 
 test('USD to ILS uses decimal half-up agorot and sums displayed units', () => {
-  assert.equal(ilsCents(190, '3.199'), 608);
+  assert.equal(ilsCents(249, '3.199'), 797);
   assert.equal(ilsCents(100, '3.199'), 320);
   assert.equal(ilsCents(1, '1.5'), 2);
   assert.equal(ilsCents(1, '1.49'), 1);
-  assert.equal(displayedIlsCents(2100, '3.199'), 10 * 608 + 2 * 320);
-  assert.equal(displayedIlsCents(570, '3.199'), 3 * 608);
+  assert.equal(displayedIlsCents(2690, '3.199'), 10 * 797 + 2 * 320);
+  assert.equal(displayedIlsCents(747, '3.199'), 3 * 797);
   assert.equal(displayedIlsCents(11400, '3.199'), 14 * 1919 + 6 * 1600);
   for (const rate of ['0', '-3', 'Infinity', '3.1x']) assert.throws(() => ilsCents(100, rate));
   assert.throws(() => ilsCents(-1, '3.199'));

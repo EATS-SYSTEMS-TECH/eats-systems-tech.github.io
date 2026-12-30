@@ -16,7 +16,7 @@ export function ilsCents(usdCents, rate) {
 
 export function displayedIlsCents(usdCents, rate) {
   if (usdCents === 11400) return 14 * ilsCents(600, rate) + 6 * ilsCents(500, rate);
-  if (usdCents === 2100) return 10 * ilsCents(190, rate) + 2 * ilsCents(100, rate);
-  if (usdCents === 570) return 3 * ilsCents(190, rate);
+  if (usdCents === 2690) return 10 * ilsCents(249, rate) + 2 * ilsCents(100, rate);
+  if (usdCents === 747) return 3 * ilsCents(249, rate);
   return ilsCents(usdCents, rate);
 }

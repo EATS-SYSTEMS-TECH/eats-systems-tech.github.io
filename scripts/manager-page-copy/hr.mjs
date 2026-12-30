@@ -1,7 +1,7 @@
 // WIFIGATE Manager marketing copy (hr).
 export default {
   "metaTitle": "Ulazak bez zastoja u sve vaše zgrade | WIFIGATE Manager",
-  "metaDescription": "Automatsko otvaranje stanarima, pozivnice umjesto koda za portafon, sve zgrade na jednoj ploči. Za održavatelje i predstavnike suvlasnika. $1.90 mjesečno po kontroleru.",
+  "metaDescription": "Automatsko otvaranje stanarima, pozivnice umjesto koda za portafon, sve zgrade na jednoj ploči. Za održavatelje i predstavnike suvlasnika. $2.49 mjesečno po kontroleru.",
   "marketing": {
     "hero": {
       "eyebrow": "WIFIGATE Manager",
@@ -55,7 +55,7 @@ export default {
       "systemsF2": null,
       "systemsF3": "Sustav dodan tijekom mjeseca naplaćuje se po danima",
       "systemsF4": "Bez obveze na minimalno razdoblje",
-      "systemsFootnote": "* Mjesečni minimum: $1.90, čak i ako u odjeljku „Moji sustavi” nema nijednog povezanog sustava.",
+      "systemsFootnote": "* Mjesečni minimum: $2.49, čak i ako u odjeljku „Moji sustavi” nema nijednog povezanog sustava.",
       "organizationsName": "Organizacije",
       "organizationsPer": "mjesečno po dodatnoj organizaciji",
       "organizationsRange": "Upravljate velikim brojem zgrada? Podijelite ih u organizacije prema području ili klijentu. Svaka organizacija ima svoje administratore, bez pristupa ostalima.",
@@ -65,7 +65,7 @@ export default {
       "organizationsF3": null,
       "organizationsF4": "Jedan korisnički račun, jedna faktura mjesečno",
       "planCta": "Javite nam se",
-      "note": "Cijene su u američkim dolarima (USD). Za aktivnu pretplatu naplaćuje se najmanje $1.90 mjesečno, čak i ako nijedan sustav nije povezan. Jedna naplata početkom svakog mjeseca za prethodni mjesec, prema broju dana."
+      "note": "Cijene su u američkim dolarima (USD). Za aktivnu pretplatu naplaćuje se najmanje $2.49 mjesečno, čak i ako nijedan sustav nije povezan. Jedna naplata početkom svakog mjeseca za prethodni mjesec, prema broju dana."
     },
     "hierarchy": {
       "eyebrow": "Primjer organizacija i sustava",
@@ -113,8 +113,8 @@ export default {
       "organizations": "Broj organizacija",
       "organizationsNote": "Prve 3 organizacije su besplatne",
       "per": "mjesečno",
-      "systemsLine": "Kontroleri {n} × $1.90",
-      "minimumLine": "Mjesečni minimum: $1.90",
+      "systemsLine": "Kontroleri {n} × $2.49",
+      "minimumLine": "Mjesečni minimum: $2.49",
       "freeOrganizations": "Organizacije uključene besplatno",
       "paidOrganizations": "Dodatne organizacije: {n} × $1",
       "cta": "Javite nam se"
@@ -167,9 +167,9 @@ export default {
       "q9": "Jesu li naredbe zaštićene?",
       "a9": "Podaci i naredbe putuju šifriranim vezama između nadzorne ploče, naših poslužitelja i kontrolera. Na nadzornu ploču prijavljujete se Googleovim ili Appleovim računom, uz dodatni kod za potvrdu.",
       "q10": "Kako se izračunava mjesečna naplata?",
-      "a10": "$1.90 mjesečno po kontroleru\nSustav dodan ili uklonjen tijekom mjeseca naplaćuje se samo za dane kad je bio na nadzornoj ploči\nJedna naplata početkom svakog mjeseca za prethodni mjesec\nCijene su u američkim dolarima",
+      "a10": "$2.49 mjesečno po kontroleru\nSustav dodan ili uklonjen tijekom mjeseca naplaćuje se samo za dane kad je bio na nadzornoj ploči\nJedna naplata početkom svakog mjeseca za prethodni mjesec\nCijene su u američkim dolarima",
       "q11": "Postoji li minimalna naplata?",
-      "a11": "Da. Za aktivnu pretplatu naplaćuje se najmanje $1.90 mjesečno, koliko stoji jedan kontroler, čak i ako nijedan sustav nije povezan. Za sam kontroler WIFIGATE pretplata nikad nije potrebna."
+      "a11": "Da. Za aktivnu pretplatu naplaćuje se najmanje $2.49 mjesečno, koliko stoji jedan kontroler, čak i ako nijedan sustav nije povezan. Za sam kontroler WIFIGATE pretplata nikad nije potrebna."
     },
     "cta": {
       "title": "Neka vaši stanari svaki dan osjete razliku na ulazu",

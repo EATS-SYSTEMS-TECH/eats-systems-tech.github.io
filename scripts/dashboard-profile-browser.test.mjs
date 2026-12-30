@@ -23,7 +23,7 @@ test("regular profiles and product switchers use the same access on each refresh
         viewport: { width: 390, height: 1000 },
         productFinancials: {
           host: estimate([600, 0, 0, 0], [1, 0, 0, 0]),
-          manager: estimate([190, 0, 0, 0], [1, 0, 0, 0]),
+          manager: estimate([249, 0, 0, 0], [1, 0, 0, 0]),
         },
       });
       t.after(() => fixture.context.close());
@@ -88,7 +88,7 @@ test("regular profiles and product switchers use the same access on each refresh
       const expectedTotal = new Intl.NumberFormat(language === "he" ? "he-IL" : "en-GB", {
         style: "currency",
         currency: "USD",
-      }).format(7.9);
+      }).format(8.49);
       assert.equal(await page.locator("#profile-subscription-total").textContent(), expectedTotal);
       assert.equal(await page.locator(".profile-subscription-total").isVisible(), true);
 

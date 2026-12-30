@@ -1,7 +1,7 @@
 // WIFIGATE Manager marketing copy (fr).
 export default {
   "metaTitle": "Une entrée fluide dans tous vos immeubles | WIFIGATE Manager",
-  "metaDescription": "Ouverture automatique, invités sans code d’interphone, tous vos immeubles sur un tableau de bord. Pour sociétés de maintenance et copropriétés. $1.90 par mois pour chaque contrôleur.",
+  "metaDescription": "Ouverture automatique, invités sans code d’interphone, tous vos immeubles sur un tableau de bord. Pour sociétés de maintenance et copropriétés. $2.49 par mois pour chaque contrôleur.",
   "marketing": {
     "hero": {
       "eyebrow": "WIFIGATE Manager",
@@ -55,7 +55,7 @@ export default {
       "systemsF2": null,
       "systemsF3": "Un système ajouté en cours de mois est facturé au prorata des jours",
       "systemsF4": "Sans durée minimale d’engagement",
-      "systemsFootnote": "* Minimum mensuel : $1.90, même sans système lié dans « Mes systèmes ».",
+      "systemsFootnote": "* Minimum mensuel : $2.49, même sans système lié dans « Mes systèmes ».",
       "organizationsName": "Organisations",
       "organizationsPer": "par mois et par organisation supplémentaire",
       "organizationsRange": "Vous gérez beaucoup d’immeubles ? Répartissez-les en organisations, par secteur ou par client, chacune avec ses propres administrateurs, qui n’ont pas accès aux autres.",
@@ -65,7 +65,7 @@ export default {
       "organizationsF3": null,
       "organizationsF4": "Un seul compte, une seule facture par mois",
       "planCta": "Parlons-en",
-      "note": "Prix en dollars américains (USD). Un abonnement actif est facturé au minimum $1.90 par mois, même sans système lié. Une seule facturation au début de chaque mois pour le mois précédent, au prorata des jours."
+      "note": "Prix en dollars américains (USD). Un abonnement actif est facturé au minimum $2.49 par mois, même sans système lié. Une seule facturation au début de chaque mois pour le mois précédent, au prorata des jours."
     },
     "hierarchy": {
       "eyebrow": "Exemple d’organisations et de systèmes",
@@ -113,8 +113,8 @@ export default {
       "organizations": "Nombre d’organisations",
       "organizationsNote": "Les 3 premières organisations sont gratuites",
       "per": "par mois",
-      "systemsLine": "Contrôleurs : {n} × $1.90",
-      "minimumLine": "Minimum mensuel : $1.90",
+      "systemsLine": "Contrôleurs : {n} × $2.49",
+      "minimumLine": "Minimum mensuel : $2.49",
       "freeOrganizations": "Organisations incluses gratuitement",
       "paidOrganizations": "Organisations supplémentaires : {n} × $1",
       "cta": "Parlons-en"
@@ -167,9 +167,9 @@ export default {
       "q9": "Les commandes sont-elles sécurisées ?",
       "a9": "Les données et les commandes transitent par des connexions chiffrées entre le tableau de bord, nos serveurs et le contrôleur. La connexion au tableau de bord se fait avec un compte Google ou Apple, complétée par un code de vérification.",
       "q10": "Comment la facturation mensuelle est-elle calculée ?",
-      "a10": "$1.90 par mois pour chaque contrôleur\nUn système ajouté ou retiré en cours de mois n’est facturé que pour les jours où il figurait sur le tableau de bord\nUne seule facturation au début de chaque mois pour le mois précédent\nPrix en dollars américains",
+      "a10": "$2.49 par mois pour chaque contrôleur\nUn système ajouté ou retiré en cours de mois n’est facturé que pour les jours où il figurait sur le tableau de bord\nUne seule facturation au début de chaque mois pour le mois précédent\nPrix en dollars américains",
       "q11": "Y a-t-il un minimum de facturation ?",
-      "a11": "Oui. Un abonnement actif est facturé au minimum $1.90 par mois, soit le prix d’un contrôleur, même sans système lié. Le contrôleur WIFIGATE lui-même n’a jamais besoin d’abonnement."
+      "a11": "Oui. Un abonnement actif est facturé au minimum $2.49 par mois, soit le prix d’un contrôleur, même sans système lié. Le contrôleur WIFIGATE lui-même n’a jamais besoin d’abonnement."
     },
     "cta": {
       "title": "Offrez à vos résidents une entrée dont ils profiteront chaque jour",

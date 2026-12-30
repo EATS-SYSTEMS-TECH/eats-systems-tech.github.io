@@ -1,7 +1,7 @@
 // WIFIGATE Manager marketing copy (it).
 export default {
   "metaTitle": "Ingresso senza intoppi in ogni edificio | WIFIGATE Manager",
-  "metaDescription": "Apertura automatica ai residenti, inviti agli ospiti senza codice del citofono. Tutti gli edifici, una dashboard. Per manutentori e condomini. $1.90 al mese per ogni centralina.",
+  "metaDescription": "Apertura automatica ai residenti, inviti agli ospiti senza codice del citofono. Tutti gli edifici, una dashboard. Per manutentori e condomini. $2.49 al mese per ogni centralina.",
   "marketing": {
     "hero": {
       "eyebrow": "WIFIGATE Manager",
@@ -55,7 +55,7 @@ export default {
       "systemsF2": null,
       "systemsF3": "Un sistema aggiunto a metà mese si paga in proporzione ai giorni",
       "systemsF4": "Nessun vincolo di durata minima",
-      "systemsFootnote": "* Minimo mensile: $1.90, anche senza sistemi collegati nella sezione «I miei sistemi».",
+      "systemsFootnote": "* Minimo mensile: $2.49, anche senza sistemi collegati nella sezione «I miei sistemi».",
       "organizationsName": "Organizzazioni",
       "organizationsPer": "al mese, per ogni organizzazione aggiuntiva",
       "organizationsRange": "Gestisci molti edifici? Suddividili in organizzazioni per zona o per cliente: ognuna ha i propri amministratori, senza accesso alle altre.",
@@ -65,7 +65,7 @@ export default {
       "organizationsF3": null,
       "organizationsF4": "Un account, una fattura al mese",
       "planCta": "Parla con noi",
-      "note": "I prezzi sono in dollari statunitensi (USD). Un abbonamento attivo prevede un addebito minimo di $1.90 al mese, anche senza sistemi collegati. Un solo addebito all’inizio di ogni mese per il mese precedente, calcolato in proporzione ai giorni."
+      "note": "I prezzi sono in dollari statunitensi (USD). Un abbonamento attivo prevede un addebito minimo di $2.49 al mese, anche senza sistemi collegati. Un solo addebito all’inizio di ogni mese per il mese precedente, calcolato in proporzione ai giorni."
     },
     "hierarchy": {
       "eyebrow": "Un esempio di organizzazioni e sistemi",
@@ -113,8 +113,8 @@ export default {
       "organizations": "Numero di organizzazioni",
       "organizationsNote": "Le prime 3 organizzazioni sono gratuite",
       "per": "al mese",
-      "systemsLine": "{n} centraline × $1.90",
-      "minimumLine": "Minimo mensile: $1.90",
+      "systemsLine": "{n} centraline × $2.49",
+      "minimumLine": "Minimo mensile: $2.49",
       "freeOrganizations": "Organizzazioni incluse gratis",
       "paidOrganizations": "Organizzazioni aggiuntive: {n} × $1",
       "cta": "Parla con noi"
@@ -167,9 +167,9 @@ export default {
       "q9": "I comandi sono sicuri?",
       "a9": "Dati e comandi viaggiano su connessioni crittografate tra la dashboard, i nostri server e il controller. Alla dashboard si accede con Google o Apple, più un codice di verifica.",
       "q10": "Come si calcola l’addebito mensile?",
-      "a10": "$1.90 al mese per ogni centralina\nUn sistema aggiunto o rimosso a metà mese si paga solo per i giorni in cui era nella dashboard\nUn solo addebito all’inizio di ogni mese per il mese precedente\nI prezzi sono in dollari statunitensi",
+      "a10": "$2.49 al mese per ogni centralina\nUn sistema aggiunto o rimosso a metà mese si paga solo per i giorni in cui era nella dashboard\nUn solo addebito all’inizio di ogni mese per il mese precedente\nI prezzi sono in dollari statunitensi",
       "q11": "C’è un addebito minimo?",
-      "a11": "Sì. Un abbonamento attivo prevede un addebito minimo di $1.90 al mese, il prezzo di una centralina, anche senza sistemi collegati. Il controller WIFIGATE in sé non richiede mai un abbonamento."
+      "a11": "Sì. Un abbonamento attivo prevede un addebito minimo di $2.49 al mese, il prezzo di una centralina, anche senza sistemi collegati. Il controller WIFIGATE in sé non richiede mai un abbonamento."
     },
     "cta": {
       "title": "Dai ai tuoi residenti un ingresso che fa la differenza ogni giorno",

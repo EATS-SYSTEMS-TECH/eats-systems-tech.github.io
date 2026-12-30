@@ -28,8 +28,8 @@ test("Founder catalogs have the same keys and preserve interpolation tokens", as
 
 const founder = { platformRole: "admin", admin: true, enrolled: true, verified: true, manager: "active", host: "active" };
 const estimate = {
-  kind: "monthly-estimate", currency: "USD", physicalGates: 1, monthlyCents: 190,
-  lines: { gates: { amountCents: 190 }, dualControls: { amountCents: 0 }, groups: { amountCents: 0 }, organizations: { amountCents: 0 } },
+  kind: "monthly-estimate", currency: "USD", physicalGates: 1, monthlyCents: 249,
+  lines: { gates: { amountCents: 249 }, dualControls: { amountCents: 0 }, groups: { amountCents: 0 }, organizations: { amountCents: 0 } },
 };
 const people = ["Sample customer", "Alex", "Sam", "Dana", "Robin"].map((name, i) => ({
   name, role: i ? "user" : "admin", identityStatus: "verified", billingExempt: !i,

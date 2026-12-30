@@ -1,7 +1,7 @@
 // WIFIGATE Manager marketing copy (pt).
 export default {
   "metaTitle": "Entrada fluida em todos os seus edifícios | WIFIGATE Manager",
-  "metaDescription": "Abertura automática para moradores, convites em vez de códigos e todos os edifícios num só painel. Para empresas de manutenção e condomínios. $1.90 por mês por cada controlador.",
+  "metaDescription": "Abertura automática para moradores, convites em vez de códigos e todos os edifícios num só painel. Para empresas de manutenção e condomínios. $2.49 por mês por cada controlador.",
   "marketing": {
     "hero": {
       "eyebrow": "WIFIGATE Manager",
@@ -55,7 +55,7 @@ export default {
       "systemsF2": null,
       "systemsF3": "Um sistema adicionado a meio do mês é cobrado proporcionalmente aos dias",
       "systemsF4": "Sem período de fidelização",
-      "systemsFootnote": "* Mínimo mensal: $1.90, mesmo sem nenhum sistema associado em «Os meus sistemas».",
+      "systemsFootnote": "* Mínimo mensal: $2.49, mesmo sem nenhum sistema associado em «Os meus sistemas».",
       "organizationsName": "Organizações",
       "organizationsPer": "por mês, por organização adicional",
       "organizationsRange": "Gere muitos edifícios? Divida-os em organizações por zona ou por cliente, cada uma com os seus próprios administradores, sem acesso às outras.",
@@ -65,7 +65,7 @@ export default {
       "organizationsF3": null,
       "organizationsF4": "Uma conta, uma fatura por mês",
       "planCta": "Fale connosco",
-      "note": "Preços em dólares americanos (USD). Uma subscrição ativa tem um valor mínimo de $1.90 por mês, mesmo sem nenhum sistema associado. É feita uma só cobrança no início de cada mês, relativa ao mês anterior e calculada ao dia."
+      "note": "Preços em dólares americanos (USD). Uma subscrição ativa tem um valor mínimo de $2.49 por mês, mesmo sem nenhum sistema associado. É feita uma só cobrança no início de cada mês, relativa ao mês anterior e calculada ao dia."
     },
     "hierarchy": {
       "eyebrow": "Exemplo de organizações e sistemas",
@@ -113,8 +113,8 @@ export default {
       "organizations": "Número de organizações",
       "organizationsNote": "As 3 primeiras organizações são gratuitas",
       "per": "por mês",
-      "systemsLine": "{n} controladores × $1.90",
-      "minimumLine": "Mínimo mensal: $1.90",
+      "systemsLine": "{n} controladores × $2.49",
+      "minimumLine": "Mínimo mensal: $2.49",
       "freeOrganizations": "Organizações incluídas sem custos",
       "paidOrganizations": "{n} organizações adicionais × $1",
       "cta": "Fale connosco"
@@ -167,9 +167,9 @@ export default {
       "q9": "As instruções enviadas são seguras?",
       "a9": "Os dados e as instruções circulam em ligações encriptadas entre o painel de controlo, os nossos servidores e o controlador. O início de sessão no painel faz-se com Google ou Apple e com um código de verificação adicional.",
       "q10": "Como é calculada a cobrança mensal?",
-      "a10": "$1.90 por mês por cada controlador\nUm sistema adicionado ou removido a meio do mês só é cobrado pelos dias em que esteve no painel\nUma só cobrança no início de cada mês, relativa ao mês anterior\nPreços em dólares americanos",
+      "a10": "$2.49 por mês por cada controlador\nUm sistema adicionado ou removido a meio do mês só é cobrado pelos dias em que esteve no painel\nUma só cobrança no início de cada mês, relativa ao mês anterior\nPreços em dólares americanos",
       "q11": "Há um valor mínimo?",
-      "a11": "Sim. Uma subscrição ativa tem um valor mínimo de $1.90 por mês, o preço de um controlador, mesmo sem nenhum sistema associado. O controlador WIFIGATE em si nunca precisa de subscrição."
+      "a11": "Sim. Uma subscrição ativa tem um valor mínimo de $2.49 por mês, o preço de um controlador, mesmo sem nenhum sistema associado. O controlador WIFIGATE em si nunca precisa de subscrição."
     },
     "cta": {
       "title": "Dê aos seus moradores uma entrada que faz a diferença todos os dias",

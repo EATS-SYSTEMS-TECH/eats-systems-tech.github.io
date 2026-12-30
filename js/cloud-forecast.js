@@ -132,7 +132,7 @@ export function createCloudForecast(language) {
   const planField = make("label", "forecast-field");
   const plan = make("select");
   plan.name = "plan";
-  plan.add(new Option(t("מחירון · $1.90 לחודש", "List price · $1.90/month"), "current"));
+  plan.add(new Option(t("מחירון · $2.49 לחודש", "List price · $2.49/month"), "current"));
   plan.add(new Option(t("מחיר חודשי מותאם", "Custom monthly price"), "monthly"));
   plan.add(new Option(t("תשלום שנתי מראש", "Annual prepayment"), "annual"));
   plan.addEventListener("change", update);
@@ -165,6 +165,18 @@ export function createCloudForecast(language) {
     field("host", t("בקרים לחיוב", "Billable controllers")),
     rate, field("hostCost", costs, "$"));
 
+  const processing = make("section", "forecast-settings founder-panel");
+  const processingInfo = make("p", "forecast-shared");
+  processingInfo.append(t("הערכה זמנית עד לקבלת התעריף מחברת הסליקה. העלות הצפויה היא ", "Provisional estimate until the card processor confirms its rates. Expected cost is "),
+    value("processing"), t(" לחודש, והיא כלולה בעלויות הישירות של המכירות, Manager ו־Host.", " per month, included in the direct costs of Sales, Manager and Host."));
+  const processingFields = make("div", "forecast-settings-fields");
+  processingFields.append(
+    field("customers", t("לקוחות משלמים", "Paying customers")),
+    field("feePercent", t("עמלה באחוזים", "Percentage fee"), "%"),
+    field("feeFixed", t("עמלה קבועה לחיוב", "Fixed fee per charge"), "$"),
+  );
+  processing.append(make("h3", "", t("עמלות סליקה · הערכה", "Card processing fees · estimate")), processingInfo, processingFields);
+
   const settings = make("section", "forecast-settings founder-panel");
   const sharedInfo = make("p", "forecast-shared");
   sharedInfo.append(t("מסך הרווחים מנכים ", "The total deducts "),
@@ -190,24 +202,27 @@ export function createCloudForecast(language) {
     metric(t("בקשות במנוחה", "Idle requests"), "requests"),
     metric(t("דמי בקשות", "Request fees"), "fees"),
     metric(t("עלות Redis", "Redis cost"), "redis"),
+    metric(t("עמלות סליקה", "Card processing fees"), "fee-total"),
     metric(t("תקרת עלות כוללת ליעד", "Total cost ceiling at target"), "ceiling"),
   );
   method.append(make("summary", "", t("איך מחושבת התחזית?", "How is this calculated?")), breakdown);
   for (const line of [
     t("זהו תרחיש מקומי בלבד. הוא מניח חשבון פעיל אחד בכל שירות. הנתונים אינם משנים מחירים ללקוחות ואינם כוללים את חיובי הדוח החודשי.",
       "This local scenario assumes one active account per service. It does not change customer prices or import monthly report charges."),
-    t("במכירות מזינים מחיר ממוצע אחרי הנחות ולפני מס. מחיר הדוגמה הוא של Private Home. בעלות לבקר יש לכלול ייצור, משלוח ועמלות על חשבוננו.",
-      "Use the average selling price after discounts and before tax. The example uses Private Home. Include manufacturing, shipping and commissions we pay in unit cost."),
+    t("במכירות מזינים מחיר ממוצע אחרי הנחות ולפני מס. מחיר הדוגמה הוא של Private Home. בעלות לבקר יש לכלול ייצור, משלוח ועמלות מכירה על חשבוננו. עמלות הסליקה מחושבות בנפרד.",
+      "Use the average selling price after discounts and before tax. The example uses Private Home. Include manufacturing, shipping and sales commissions we pay in unit cost. Card processing is calculated separately."),
     t("ב־Manager כל בקר הוא יחידת חיוב אחת, עם מינימום של יחידה אחת למנוי פעיל. מספר הזוגות מעוגל למספר השלם הקרוב. תשלום שנתי מחולק ל־12. לכל בקר פיזי מחושבות 86,400 בקשות בחודש במחיר $1.15 למיליון. העלויות הישירות כוללות גם Redis.",
       "Manager bills each controller once, with a one-unit minimum per active account. The estimated number of pairs is rounded to the nearest whole pair. Annual payments are spread over 12 months. Direct costs include Redis and 86,400 requests per physical controller at $1.15 per million."),
+    t("עמלת הסליקה היא אחוז מהסכום ועוד סכום קבוע לכל חיוב. מחושבים חיוב אחד לכל בקר שנמכר וחיוב חודשי אחד לכל לקוח משלם, ל־Manager ול־Host יחד. העמלה החודשית מתחלקת ביניהם לפי ההכנסות. ב־Pay העסק נושא בעמלות הסליקה שלו, ולכן הן לא נכללות.",
+      "Processing is a percentage of the amount plus a fixed fee per charge: one charge per unit sold and one monthly charge per paying customer for Manager and Host together, split between them by revenue. In Pay each business bears its own processing fees, so they are excluded."),
     t("ב־Pay המחיר הוא ₪0.50 לכרטיס או לשהייה, עם מינימום של $4.90 לחשבון. ההכנסה מומרת לדולר לפי השער שהוזן.",
       "Pay charges ₪0.50 per billable ticket or stay, with a $4.90 account minimum. Revenue is converted to USD at the entered rate."),
     t("ב־Host המחיר הוא $6 לכל אחד מ־14 הבקרים הראשונים, $5 לבקרים 15–49 ו־$4 מהבקר ה־50. המינימום לחשבון הוא $6.",
       "Host charges $6 each for controllers 1–14, $5 each for 15–49 and $4 from the 50th. The account minimum is $6."),
-    t("אומדן התשתית המשותפת כולל איזון עומסים והגנת רשת ל־720 שעות. הוסיפו עלויות מחשוב, נתונים, תמיכה וסליקה רק אם טרם נכללו בהוצאות.",
-      "Shared infrastructure includes load balancing and network protection for 720 hours. Add compute, data, support and processing costs only if not already included."),
+    t("אומדן התשתית המשותפת כולל איזון עומסים והגנת רשת ל־720 שעות. הוסיפו עלויות מחשוב, נתונים ותמיכה רק אם טרם נכללו בהוצאות.",
+      "Shared infrastructure includes load balancing and network protection for 720 hours. Add compute, data and support costs only if not already included."),
   ]) method.append(make("p", "", line));
-  root.append(summary, note, error, streams, settings, method);
+  root.append(summary, note, error, streams, processing, settings, method);
 
   function display(key, amount, format = usd, signed = false) {
     const el = figures[key];
@@ -270,7 +285,8 @@ export function createCloudForecast(language) {
     display("manager-units", result.charged, count);
     display("controllers", result.physical, count);
     display("requests", result.requests, count);
-    for (const key of ["fees", "redis", "shared", "ceiling"]) display(key, result[key]);
+    for (const key of ["fees", "redis", "shared", "ceiling", "processing"]) display(key, result[key]);
+    display("fee-total", result.processing);
     const remaining = Math.round(result.remaining * 100) / 100;
     gap.hidden = false;
     gap.classList.toggle("is-loss", remaining < 0);

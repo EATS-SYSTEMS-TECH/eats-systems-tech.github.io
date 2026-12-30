@@ -3,12 +3,12 @@ import test from "node:test";
 import { scenario, startSite, waitForDashboardStartup } from "./platform-test-fixtures.mjs";
 
 const estimate = {
-  kind: "monthly-estimate", monthlyCents: 380, currency: "USD",
+  kind: "monthly-estimate", monthlyCents: 498, currency: "USD",
   lines: {
-    gates: { amountCents: 190, quantity: 1 },
+    gates: { amountCents: 249, quantity: 1 },
     dualControls: { amountCents: 0, quantity: 0 },
     groups: { amountCents: 0, quantity: 0 },
-    rollerShutters: { amountCents: 190, quantity: 1 },
+    rollerShutters: { amountCents: 249, quantity: 1 },
     organizations: { amountCents: 0, quantity: 0 },
   },
 };
@@ -114,8 +114,8 @@ test("A member can inspect itemized costs and account details, dismiss each draw
   const shutter = rows.filter({ hasText: /roller shutters/i });
   assert.equal(await shutter.isVisible(), true);
   assert.equal(await shutter.locator('[data-personal-count="rollerShutters"]').innerText(), "1");
-  assert.match(await shutter.locator('[data-personal-cost="rollerShutters"]').innerText(), /1\.90/);
-  assert.match(await page.locator("#profile-subscription-total").textContent(), /3\.80/);
+  assert.match(await shutter.locator('[data-personal-cost="rollerShutters"]').innerText(), /2\.49/);
+  assert.match(await page.locator("#profile-subscription-total").textContent(), /4\.98/);
   await costs.locator(".home-drawer-close").click();
   assert.ok(await costs.isHidden());
   await page.locator("#product-switcher-button").click();
@@ -129,18 +129,33 @@ test("A member can inspect itemized costs and account details, dismiss each draw
 });
 
 test("Manager distinguishes physical billing units from the number of items and preserves server totals", async t => {
-  const pair = { ...estimate, billingUnit: "controller", physicalGates: 3, monthlyCents: 570,
+  const pair = { ...estimate, billingUnit: "controller", physicalGates: 3, monthlyCents: 747,
     lines: { ...estimate.lines, gates: { quantity: 0, physicalGates: 0, amountCents: 0 },
-      dualControls: { quantity: 1, physicalGates: 2, amountCents: 380 },
-      rollerShutters: { quantity: 1, physicalGates: 1, amountCents: 190 } } };
+      dualControls: { quantity: 1, physicalGates: 2, amountCents: 498 },
+      rollerShutters: { quantity: 1, physicalGates: 1, amountCents: 249 } } };
   const { page, errors } = await dashboard(t, { productFinancials: { manager: pair } }, "he");
   const costs = await openDrawer(page, "#home-costs", "#home-billing");
-  assert.match(await costs.locator('[data-personal-cost="dualControls"]').innerText(), /3\.80/);
-  assert.match(await costs.locator('[data-personal-cost="rollerShutters"]').innerText(), /1\.90/);
+  assert.match(await costs.locator('[data-personal-cost="dualControls"]').innerText(), /4\.98/);
+  assert.match(await costs.locator('[data-personal-cost="rollerShutters"]').innerText(), /2\.49/);
   assert.match(await costs.locator(".profile-cost-basis").innerText(), /בקרים ייחודיים בחשבון · 3/);
   const tip = costs.locator('[data-cost-info="dualControls"]');
   await tip.getByRole("button").click();
-  assert.match(await tip.getByRole("tooltip").innerText(), /פיקוד כפול כולל שני בקרים.*3\.80/);
+  assert.match(await tip.getByRole("tooltip").innerText(), /פיקוד כפול כולל שני בקרים.*4\.98/);
+  assert.deepEqual(errors, []);
+});
+
+test("The price explanation quotes the unit rate of the server estimate during a rollout", async t => {
+  const older = { ...estimate, billingUnit: "controller", unitCents: 190, physicalGates: 2, monthlyCents: 380,
+    lines: { ...estimate.lines, gates: { quantity: 0, physicalGates: 0, amountCents: 0 },
+      dualControls: { quantity: 1, physicalGates: 2, amountCents: 380 },
+      rollerShutters: { quantity: 0, physicalGates: 0, amountCents: 0 } } };
+  const { page, errors } = await dashboard(t, { productFinancials: { manager: older } }, "en");
+  const costs = await openDrawer(page, "#home-costs", "#home-billing");
+  const tip = costs.locator('[data-cost-info="dualControls"]');
+  await tip.getByRole("button").click();
+  const text = await tip.getByRole("tooltip").innerText();
+  assert.match(text, /\$1\.90 each, or \$3\.80 per month/);
+  assert.doesNotMatch(text, /2\.49|4\.98/);
   assert.deepEqual(errors, []);
 });
 
@@ -184,7 +199,7 @@ test("A founder's Hebrew mobile preview only exposes sample profile and prices, 
   await account.locator(".home-drawer-close").click();
   const costs = await openDrawer(page, "#home-costs", "#home-billing");
   assert.equal(await costs.locator(".profile-product-totals").count(), 1);
-  assert.match(await costs.innerText(), /1\.90/);
+  assert.match(await costs.innerText(), /2\.49/);
   assert.equal(await costs.evaluate(node => node.scrollWidth <= node.clientWidth + 1), true);
   assert.equal(calls.some(call => call.path?.startsWith("/api/v1/platform/account/")), false);
   assert.deepEqual(calls.filter(call => call.method && call.method !== "GET"), []);

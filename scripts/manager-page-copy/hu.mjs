@@ -1,7 +1,7 @@
 // WIFIGATE Manager marketing copy (hu).
 export default {
   "metaTitle": "Gördülékeny belépés minden épületébe | WIFIGATE Manager",
-  "metaDescription": "Automatikus nyitás a lakóknak, vendégmeghívó kaputelefon-kód helyett, minden épület egy irányítópulton. Üzemeltetőknek, közös képviselőknek. Vezérlőnként $1.90 havonta.",
+  "metaDescription": "Automatikus nyitás a lakóknak, vendégmeghívó kaputelefon-kód helyett, minden épület egy irányítópulton. Üzemeltetőknek, közös képviselőknek. Vezérlőnként $2.49 havonta.",
   "marketing": {
     "hero": {
       "eyebrow": "WIFIGATE Manager",
@@ -55,7 +55,7 @@ export default {
       "systemsF2": null,
       "systemsF3": "A hónap közben hozzáadott rendszer díját naparányosan számítjuk fel",
       "systemsF4": "Nincs hűségidő",
-      "systemsFootnote": "* Havi minimum: $1.90, akkor is, ha a „Saját rendszerek” részhez nincs rendszer társítva.",
+      "systemsFootnote": "* Havi minimum: $2.49, akkor is, ha a „Saját rendszerek” részhez nincs rendszer társítva.",
       "organizationsName": "Szervezetek",
       "organizationsPer": "további szervezetenként havonta",
       "organizationsRange": "Sok épületet kezel? Ossza őket szervezetekbe terület vagy ügyfél szerint. Minden szervezetnek saját adminisztrátorai vannak, akik a többihez nem férnek hozzá.",
@@ -65,7 +65,7 @@ export default {
       "organizationsF3": null,
       "organizationsF4": "Egy fiók, havonta egyetlen számla",
       "planCta": "Beszéljünk",
-      "note": "Az árak amerikai dollárban (USD) értendők. Aktív előfizetésnél a havi díj legalább $1.90, társított rendszer nélkül is. Minden hónap elején egyetlen terhelés az előző hónapért, naparányosan."
+      "note": "Az árak amerikai dollárban (USD) értendők. Aktív előfizetésnél a havi díj legalább $2.49, társított rendszer nélkül is. Minden hónap elején egyetlen terhelés az előző hónapért, naparányosan."
     },
     "hierarchy": {
       "eyebrow": "Példa szervezetekre és rendszerekre",
@@ -113,8 +113,8 @@ export default {
       "organizations": "Szervezetek száma",
       "organizationsNote": "Az első 3 szervezet ingyenes",
       "per": "havonta",
-      "systemsLine": "{n} vezérlő × $1.90",
-      "minimumLine": "Havi minimum: $1.90",
+      "systemsLine": "{n} vezérlő × $2.49",
+      "minimumLine": "Havi minimum: $2.49",
       "freeOrganizations": "Ingyenes szervezetek",
       "paidOrganizations": "{n} további szervezet × $1",
       "cta": "Beszéljünk"
@@ -167,9 +167,9 @@ export default {
       "q9": "Biztonságosak a parancsok?",
       "a9": "Az adatokat és a parancsokat titkosított kapcsolatokon továbbítjuk az irányítópult, a szervereink és a vezérlő között. Az irányítópultra Google- vagy Apple-fiókkal és egy ellenőrző kóddal lehet bejelentkezni.",
       "q10": "Hogyan számítjuk ki a havi díjat?",
-      "a10": "Vezérlőnként $1.90 havonta\nA hónap közben hozzáadott vagy eltávolított rendszerért csak azokra a napokra kell fizetni, amikor az irányítópulton szerepelt\nMinden hónap elején egyetlen terhelés az előző hónapért\nAz árak amerikai dollárban értendők",
+      "a10": "Vezérlőnként $2.49 havonta\nA hónap közben hozzáadott vagy eltávolított rendszerért csak azokra a napokra kell fizetni, amikor az irányítópulton szerepelt\nMinden hónap elején egyetlen terhelés az előző hónapért\nAz árak amerikai dollárban értendők",
       "q11": "Van minimális díj?",
-      "a11": "Igen. Aktív előfizetésnél a havi díj legalább $1.90, azaz egy vezérlő ára, társított rendszer nélkül is. Magához a WIFIGATE vezérlőhöz soha nem kell előfizetés."
+      "a11": "Igen. Aktív előfizetésnél a havi díj legalább $2.49, azaz egy vezérlő ára, társított rendszer nélkül is. Magához a WIFIGATE vezérlőhöz soha nem kell előfizetés."
     },
     "cta": {
       "title": "Adjon lakóinak olyan belépést, amelynek előnyeit mindennap érzik",

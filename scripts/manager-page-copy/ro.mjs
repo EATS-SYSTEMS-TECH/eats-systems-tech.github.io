@@ -1,7 +1,7 @@
 // WIFIGATE Manager marketing copy (ro).
 export default {
   "metaTitle": "Intrare fără efort în toate clădirile | WIFIGATE Manager",
-  "metaDescription": "Locatarii intră automat, oaspeții cu invitație, fără cod de interfon. Toate clădirile într-un panou. Pentru firme de mentenanță și asociații. $1.90 pe lună pentru fiecare controler.",
+  "metaDescription": "Locatarii intră automat, oaspeții cu invitație, fără cod de interfon. Toate clădirile într-un panou. Pentru firme de mentenanță și asociații. $2.49 pe lună pentru fiecare controler.",
   "marketing": {
     "hero": {
       "eyebrow": "WIFIGATE Manager",
@@ -55,7 +55,7 @@ export default {
       "systemsF2": null,
       "systemsF3": "Un sistem adăugat în cursul lunii se plătește proporțional cu numărul de zile",
       "systemsF4": "Fără perioadă contractuală minimă",
-      "systemsFootnote": "* Minimum lunar: $1.90, chiar și fără niciun sistem adăugat în „Sistemele mele”.",
+      "systemsFootnote": "* Minimum lunar: $2.49, chiar și fără niciun sistem adăugat în „Sistemele mele”.",
       "organizationsName": "Organizații",
       "organizationsPer": "pe lună, pentru fiecare organizație suplimentară",
       "organizationsRange": "Administrați multe clădiri? Împărțiți-le în organizații, după zonă sau client. Fiecare organizație are propriii administratori, fără acces la celelalte.",
@@ -65,7 +65,7 @@ export default {
       "organizationsF3": null,
       "organizationsF4": "Un singur cont, o singură factură pe lună",
       "planCta": "Discutați cu noi",
-      "note": "Prețurile sunt în dolari americani (USD). Pentru un abonament activ se percepe minimum $1.90 pe lună, chiar și fără niciun sistem adăugat. O singură plată la începutul fiecărei luni, pentru luna anterioară, calculată pe zile."
+      "note": "Prețurile sunt în dolari americani (USD). Pentru un abonament activ se percepe minimum $2.49 pe lună, chiar și fără niciun sistem adăugat. O singură plată la începutul fiecărei luni, pentru luna anterioară, calculată pe zile."
     },
     "hierarchy": {
       "eyebrow": "Exemplu de organizații și sisteme",
@@ -113,8 +113,8 @@ export default {
       "organizations": "Număr de organizații",
       "organizationsNote": "Primele 3 organizații sunt gratuite",
       "per": "pe lună",
-      "systemsLine": "Controlere {n} × $1.90",
-      "minimumLine": "Minimum lunar: $1.90",
+      "systemsLine": "Controlere {n} × $2.49",
+      "minimumLine": "Minimum lunar: $2.49",
       "freeOrganizations": "Organizații incluse gratuit",
       "paidOrganizations": "Organizații suplimentare: {n} × $1",
       "cta": "Discutați cu noi"
@@ -167,9 +167,9 @@ export default {
       "q9": "Comenzile sunt securizate?",
       "a9": "Datele și comenzile circulă prin conexiuni criptate între panoul de control, serverele noastre și controler. Conectarea la panoul de control se face cu Google sau Apple, plus un cod de verificare.",
       "q10": "Cum se calculează plata lunară?",
-      "a10": "$1.90 pe lună pentru fiecare controler\nPentru un sistem adăugat sau eliminat în cursul lunii plătiți doar zilele în care a fost în panoul de control\nO singură plată la începutul fiecărei luni, pentru luna anterioară\nPrețurile sunt în dolari americani",
+      "a10": "$2.49 pe lună pentru fiecare controler\nPentru un sistem adăugat sau eliminat în cursul lunii plătiți doar zilele în care a fost în panoul de control\nO singură plată la începutul fiecărei luni, pentru luna anterioară\nPrețurile sunt în dolari americani",
       "q11": "Există o sumă minimă de plată?",
-      "a11": "Da. Pentru un abonament activ se percepe minimum $1.90 pe lună, adică prețul unui controler, chiar și fără niciun sistem adăugat. Controlerul WIFIGATE în sine nu are nevoie niciodată de abonament."
+      "a11": "Da. Pentru un abonament activ se percepe minimum $2.49 pe lună, adică prețul unui controler, chiar și fără niciun sistem adăugat. Controlerul WIFIGATE în sine nu are nevoie niciodată de abonament."
     },
     "cta": {
       "title": "Oferiți locatarilor o intrare care face diferența în fiecare zi",
