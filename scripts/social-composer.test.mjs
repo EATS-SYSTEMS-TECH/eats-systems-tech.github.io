@@ -39,6 +39,13 @@ async function fixture(t, overrides, respond) {
     if (req.method() === "PUT") return reply({uploadId:url.pathname.split("/").at(-1)});
     return respond({req,url,reply,path:url.pathname});
   });
+  // Chrome rejects the placeholder bytes at once. Ignore that so a test can
+  // report the video details itself.
+  if (overrides.scriptedVideo) await context.addInitScript(() => {
+    window.addEventListener("error", event => {
+      if (event.target instanceof HTMLVideoElement) event.stopImmediatePropagation();
+    }, true);
+  });
   await page.clock.setFixedTime(new Date("2027-01-04T12:00:00Z"));
   await page.goto(origin + "/dashboard/social-media/");
   await page.locator("#social-form").waitFor();
@@ -166,6 +173,27 @@ test("a lost final reply requires a terminal probe even if a 308 acknowledges al
   assert.deepEqual(ranges,["bytes 0-8388607/13631488","bytes 8388608-13631487/13631488","bytes */13631488","bytes */13631488"]);
 });
 
+test("Save without sending approves a live destination without any delivery call", async t => {
+  const writes = [];
+  const { page } = await fixture(t, { schedulingEnabled:true, postHistoryEnabled:true }, ({path,req,reply}) => {
+    if (req.method()==="GET") return reply(path.endsWith("/posts") ? {items:[],nextCursor:null} : {items:[]});
+    writes.push(path);
+    return reply({post:{}});
+  });
+  await page.locator("#social-approve").getByText(/Approve and publish/).waitFor();
+  await page.locator("#social-file").setInputFiles(image);
+  await page.getByText("Media uploaded.").waitFor();
+  await page.locator("#social-caption").fill("Keep for later");
+  await page.locator("#social-save").click();
+  await page.locator("#social-approve").getByText("Approve and save post").waitFor();
+  await page.getByText(/saved in history and not sent/).waitFor();
+  assert.equal(await page.locator("#publish-at").isHidden(),true);
+  await page.locator("#social-approve").click();
+  await page.getByText("Post approved and saved. It has not been sent to social platforms.").waitFor();
+  assert.deepEqual(writes.filter(path => !path.includes("/uploads")).map(path => path.split("/social-media")[1]),["/posts"]);
+  assert.equal(await page.locator("input[value=now]").isChecked(),true);
+});
+
 test("founder schedules only live destinations, edits by expected timestamp, then cancels with no publish call", async t => {
   const writes = [], ranges = [];
   let post;
@@ -270,7 +298,7 @@ test("Threads requires explicit targets, accepts a captionless PNG, retries one 
   let post;
   const instagram = {platform:"instagram",account:"@wifigate.io",publishingEnabled:true,mediaTypes:["image/jpeg","video/mp4"],liveCaptionRequired:false};
   const {page,context} = await fixture(t,{
-    threadsConnectionEnabled:true,postHistoryEnabled:true,schedulingEnabled:true,
+    scriptedVideo:true,threadsConnectionEnabled:true,postHistoryEnabled:true,schedulingEnabled:true,
     selectablePlatforms:["threads","facebook","instagram"],
     delivery:{mode:"live",platforms:["threads","facebook","instagram"]},
     destinations:[...availability.destinations,threads,instagram],
@@ -343,7 +371,7 @@ test("Threads requires explicit targets, accepts a captionless PNG, retries one 
     },duration);
   };
   await video(300.01);
-  assert.match(await page.locator("#social-format-note").innerText(),/300 seconds/);
+  assert.match(await page.locator("#social-media-checks").innerText(),/Threads.*up to 300 seconds/);
   assert.equal(uploads,1);
   await video(300);
   await page.getByText("Media uploaded.").waitFor();
@@ -361,7 +389,7 @@ test("LinkedIn is opt-in, gates MP4 size, duration and caption, then publishes a
   const writes = [];
   let post;
   const {page,context} = await fixture(t,{
-    linkedinConnectionEnabled:true,postHistoryEnabled:true,schedulingEnabled:true,
+    scriptedVideo:true,linkedinConnectionEnabled:true,postHistoryEnabled:true,schedulingEnabled:true,
     destinations:[...availability.destinations,{platform:"linkedin",account:"WIFIGATE",publishingEnabled:true,mediaTypes:["video/mp4"],videoLimit:500_000_000}],
   },({req,path,reply}) => {
     if (path.endsWith("/accounts/linkedin")) return reply({status:"connected",account:"WIFIGATE",version:3});
@@ -393,6 +421,7 @@ test("LinkedIn is opt-in, gates MP4 size, duration and caption, then publishes a
   const approve = page.locator("#social-approve");
   const file = page.locator("#social-file");
   const note = page.locator("#social-format-note");
+  const checks = page.locator("#social-media-checks li[data-level=block]");
   assert.match(await page.locator("#social-mode").textContent(),/public on the WIFIGATE company Page/);
   await file.setInputFiles(image);
   assert.match(await note.textContent(),/MP4.*LinkedIn/);
@@ -404,10 +433,10 @@ test("LinkedIn is opt-in, gates MP4 size, duration and caption, then publishes a
     },duration);
   };
   await video(74_999,3);
-  assert.match(await note.textContent(),/at least 75 KB/);
+  assert.match(await checks.textContent(),/LinkedIn.*at least 75 KB/);
   for (const duration of [2.99,1800.01]) {
     await video(75_000,duration);
-    assert.match(await note.textContent(),/3 seconds and 30 minutes/);
+    assert.match(await checks.textContent(),/3 seconds and 30 minutes/);
   }
   assert.equal(uploads,0);
   assert.equal(await approve.isDisabled(),true);

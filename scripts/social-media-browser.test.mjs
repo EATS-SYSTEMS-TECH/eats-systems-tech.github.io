@@ -117,7 +117,7 @@ test("founder opens Social Media and approves a staged image from the dashboard"
     await option.press("Space");
   }
   assert.equal(await approve.isDisabled(), true);
-  await page.getByText("Instagram", { exact: true }).click();
+  await page.locator("#channel-instagram").click();
   assert.equal(await readiness.count(), 1);
   assert.match(await readiness.innerText(), /Instagram @wifigate.io.*Meta/s);
   await page.getByLabel("טקסט לפרסום (רשות)").fill("");
@@ -147,6 +147,7 @@ test("an older staging service keeps the composer usable without a platform pick
   assert.equal(await page.locator("#social-caption").evaluate(el => el.required), true);
   assert.equal(await page.locator("#social-youtube-connection").isHidden(), true);
   assert.equal(await page.locator("#social-history").isHidden(), true);
+  assert.equal(await page.locator("#social-rows").isHidden(), true);
 });
 
 test("founder reviews YouTube metadata and sees the approved destinations after reload", async (t) => {
@@ -608,6 +609,50 @@ test("Facebook Page publishing accepts PNG, applies the Page photo limit and sen
   await page.getByText("תוצאת ההעלאה מופיעה בהיסטוריה.").waitFor();
   assert.deepEqual(writes.map(r=>r.platforms),[["facebook"],["facebook"]]);
   assert.equal(writes[1].mode,"live");
+});
+
+test("rows and schedule release appear on the page only when the server offers them", async t => {
+  const {origin,browser} = await startSite(t);
+  const {page,context} = await scenario(browser,{admin:true,platformRole:"admin",enrolled:true,verified:true,mobile:true});
+  const headers = {"access-control-allow-origin":"*","access-control-allow-methods":"GET, POST, OPTIONS","access-control-allow-headers":"authorization,content-type,x-firebase-appcheck"};
+  const id = "00000000-0000-4000-8000-000000000001";
+  const missed = {id,caption:"Missed clip",platforms:["instagram"],mediaType:"video/mp4",approvedAt:"2026-12-22T10:00:00Z",
+    scheduledAt:"2026-12-23T10:00:00.000Z",timeZone:"Asia/Jerusalem",scheduleStatus:"needs_attention",scheduleReason:"late",
+    targets:[{platform:"instagram",account:"@wifigate.io",assetId:"17",status:"staged"}]};
+  let offered = false;
+  const reads = [];
+  await context.route("**/api/v1/social-media/**", async route => {
+    const req = route.request();
+    if (req.method()==="OPTIONS") return route.fulfill({status:204,headers});
+    const path = new URL(req.url()).pathname.replace("/api/v1/social-media","");
+    assert.equal(req.method(),"GET");
+    reads.push(path);
+    const json = {
+      "/availability": {stagingEnabled:true,publishingEnabled:true,metaConnectionEnabled:true,postHistoryEnabled:true,mediaTypes:["video/mp4"],uploadLimit:12582912,captionLimit:2200,
+        selectablePlatforms:["instagram"],delivery:{mode:"live",platforms:["instagram"]},
+        destinations:[{platform:"instagram",account:"@wifigate.io",publishingEnabled:true,mediaTypes:["video/mp4"]}],
+        ...(offered ? {rowsEnabled:true,scheduleReleaseEnabled:true,languages:["en","fr","de"]} : {})},
+      "/accounts/meta": {status:"connected",version:1},
+      "/posts": {items:[missed],nextCursor:null},
+      "/rows": {rows:[],rotation:{version:0,priority:[],used:[],next:["fr","de"]}},
+    }[path] ?? {post:missed};
+    return route.fulfill({headers,json});
+  });
+  const detail = page.locator("[data-history-detail]");
+  const openPost = async () => {
+    await page.goto(origin+"/dashboard/social-media/");
+    await page.getByRole("button",{name:/Missed clip/}).click();
+    await detail.getByText(/did not start on time/).waitFor();
+  };
+  await openPost();
+  assert.equal(await detail.getByRole("button").count(),0);
+  assert.equal(await page.locator("#social-rows").isHidden(),true);
+  assert.equal(reads.includes("/rows"),false);
+  offered = true;
+  await openPost();
+  await detail.getByRole("button",{name:"Remove the schedule and reuse this post"}).waitFor();
+  await page.locator("#social-rows").getByText("Next languages: French · English · German").waitFor();
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
 });
 
 test("an account without founder access cannot open the direct page", async (t) => {

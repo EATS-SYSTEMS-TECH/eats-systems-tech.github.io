@@ -55,7 +55,7 @@ test("only redirect stubs are exempt", async () => {
 // These windows receive a one-time code in their address. Their script must
 // pass it on and clear the address before the page loads anything else.
 test("the social sign-in return pages keep their closed script policy", async () => {
-  for (const name of ["linkedin", "meta", "threads"]) {
+  for (const name of ["linkedin", "meta", "threads", "tiktok"]) {
     const $ = cheerio.load(await read(`dashboard/social-media/${name}-callback/index.html`));
     assert.equal(
       $('meta[http-equiv="Content-Security-Policy"]').attr("content"),

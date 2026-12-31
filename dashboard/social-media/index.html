@@ -248,9 +248,9 @@
     <link rel="stylesheet" href="/css/platform.css?v=20261225bars1" media="print" data-social-style />
     <link rel="stylesheet" href="/css/dashboard-header.css?v=20261216avatar1" media="print" data-social-style />
     <link rel="stylesheet" href="/css/role-guide.css?v=20261213palette1" media="print" data-social-style />
-    <link rel="stylesheet" href="/css/founder-social-media.css?v=20261231tutorials1" media="print" data-social-style />
+    <link rel="stylesheet" href="/css/founder-social-media.css?v=20261231social2" media="print" data-social-style />
     <link rel="stylesheet" href="/css/founder-nav.css?v=20261227fold1" media="print" data-social-style />
-    <script type="module" src="/js/social-media.js?v=20261231tutorials1"></script>
+    <script type="module" src="/js/social-media.js?v=20261231social2"></script>
     <link rel="stylesheet" href="/css/accessibility.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/portal-accessibility.css?v=20261119a11y2" />
     <script src="/js/accessibility-copy.js?v=20261007a" defer></script>
@@ -404,6 +404,11 @@
                   <textarea id="social-caption" required rows="5" dir="auto" aria-describedby="social-count social-caption-warning" placeholder="Write your post here…"></textarea>
                 </div>
                 <p id="social-caption-warning" role="status" hidden></p>
+                <details id="social-captions" hidden>
+                  <summary id="social-captions-label"></summary>
+                  <p id="social-captions-help"></p>
+                  <div id="social-caption-list"></div>
+                </details>
               </div>
               <fieldset id="social-video-options" hidden>
                 <legend>YouTube</legend>
@@ -412,6 +417,17 @@
                   <option value="private">Private</option><option value="unlisted">Unlisted</option><option value="public">Public</option>
                 </select></label>
               </fieldset>
+              <div id="social-details" hidden>
+                <fieldset id="social-ai" aria-describedby="social-ai-note" hidden>
+                  <legend id="social-ai-label"></legend>
+                  <div class="time-picker">
+                    <label><input name="ai" type="radio" value="yes" required /><span id="social-ai-yes"></span></label>
+                    <label><input name="ai" type="radio" value="no" required /><span id="social-ai-no"></span></label>
+                  </div>
+                  <p id="social-ai-note" role="status"></p>
+                </fieldset>
+                <label id="social-language-field" hidden><span id="social-language-label"></span><select id="social-language"></select></label>
+              </div>
               <div class="destination-summary">
                 <h2 id="social-review-title">Selected accounts</h2>
                 <ul id="social-brand-accounts" hidden></ul>
@@ -454,6 +470,21 @@
                 </details>
               </div>
               <p id="social-format-note" role="status" hidden></p>
+              <div id="social-media-checks" role="status"></div>
+              <p id="social-audio-note" hidden></p>
+              <div id="social-cover" role="group" aria-labelledby="social-cover-title" aria-describedby="social-cover-help" hidden>
+                <h3 id="social-cover-title"></h3>
+                <p id="social-cover-help"></p>
+                <div class="cover-actions">
+                  <button id="social-cover-use" type="button"></button>
+                  <button id="social-cover-clear" type="button" hidden></button>
+                </div>
+                <p id="social-cover-status" role="status"></p>
+                <div id="social-cover-frame" hidden>
+                  <div class="cover-image" dir="ltr"><canvas width="0" height="0"></canvas><span class="cover-guide" aria-hidden="true"></span></div>
+                  <div><bdi id="social-cover-time" role="status"></bdi><p id="social-cover-note"></p></div>
+                </div>
+              </div>
               <a id="social-channels-link" href="/he/social-media/" hreflang="he" target="_blank" rel="noopener noreferrer"><span></span><svg class="social-icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 18 6M8 6h10v10"/></svg></a>
             </div>
           </div>
@@ -463,6 +494,7 @@
               <div class="time-picker">
                 <label><input name="when" type="radio" value="now" checked /><span id="social-now">Now</span></label>
                 <label><input name="when" type="radio" value="later" /><span id="social-later">Schedule</span></label>
+                <label><input name="when" type="radio" value="save" /><span id="social-save">Save without sending</span></label>
               </div>
               <div id="publish-at" class="date-fields" hidden>
                 <label><span id="schedule-day-label">Date</span><input id="schedule-day" type="date" aria-describedby="schedule-zone schedule-warning" /></label>
@@ -499,12 +531,14 @@
           </div>
         </dialog>
         <section id="social-agenda" hidden aria-labelledby="agenda-title"></section>
+        <section id="social-rows" hidden></section>
         <section id="social-tutorials" hidden aria-labelledby="tutorials-title"></section>
         <div class="social-connections" hidden>
           <div id="social-youtube-connection" class="youtube-connection"></div>
           <div id="social-meta-connection" class="youtube-connection"></div>
           <div id="social-linkedin-connection" class="youtube-connection"></div>
           <div id="social-threads-connection" class="youtube-connection"></div>
+          <div id="social-tiktok-connection" class="youtube-connection"></div>
         </div>
         <section id="social-history" hidden aria-labelledby="social-history-title">
           <h2 id="social-history-title">My approved posts</h2>

@@ -132,3 +132,81 @@ export function mountMediaPreview({ language, copy }) {
   }
   return { reset, show, start, update, finish, recovering, control, resumed };
 }
+
+// Instagram's grid shows roughly the central 3:4 of a cover, as percentages of
+// the frame.
+export function gridCrop(width, height) {
+  if (!(width > 0 && height > 0)) return;
+  const across = Math.min(1, (height * 3) / 4 / width);
+  const down = Math.min(1, (width * 4) / 3 / height);
+  return { left: 50 * (1 - across), top: 50 * (1 - down), width: 100 * across, height: 100 * down };
+}
+
+// The approval sends only the frame's time. The thumbnail stays on this page.
+export function mountCoverPicker({ copy, onChange }) {
+  const byId = id => document.getElementById(id);
+  const root = byId("social-cover");
+  const use = byId("social-cover-use");
+  const clear = byId("social-cover-clear");
+  const frame = byId("social-cover-frame");
+  const time = byId("social-cover-time");
+  const notice = byId("social-cover-status");
+  const canvas = frame.querySelector("canvas");
+  const guide = frame.querySelector(".cover-guide");
+  let offset;
+  byId("social-cover-title").textContent = copy("תמונת שער ל־Instagram (רשות)", "Instagram cover (optional)");
+  byId("social-cover-help").textContent = copy("עצרו את הסרטון בתמונה הרצויה ולחצו על הכפתור. בלי בחירה, Instagram יבחר תמונה.", "Pause the video on the frame you want, then use the button. Otherwise Instagram picks a frame.");
+  byId("social-cover-note").textContent = copy("המסגרת מסמנת בערך את החלק שיופיע בגריד (3:4). ודאו שהטקסט והלוגו בתוכה.", "The outline shows roughly what the profile grid displays (3:4). Keep text and logos inside it.");
+  use.textContent = copy("שימוש בתמונה הנוכחית", "Use current frame");
+  clear.textContent = copy("ביטול הבחירה", "Clear choice");
+  canvas.setAttribute("role", "img");
+  canvas.setAttribute("aria-label", copy("תמונת השער שנבחרה", "Selected cover frame"));
+  function reset() {
+    offset = undefined;
+    canvas.width = canvas.height = 0;
+    time.textContent = notice.textContent = "";
+    frame.hidden = clear.hidden = true;
+  }
+  function draw(video) {
+    const context = canvas.getContext("2d", { willReadFrequently: true });
+    context.drawImage(video, 0, 0, canvas.width, canvas.height);
+    return context.getImageData(canvas.width >> 1, canvas.height >> 1, 1, 1).data[3] > 0;
+  }
+  use.addEventListener("click", () => {
+    const video = byId("social-preview").querySelector("video");
+    const crop = gridCrop(video?.videoWidth, video?.videoHeight);
+    // A frame that is not decoded yet cannot be shown, so it cannot be chosen.
+    if (!crop || video.readyState < 2) {
+      notice.textContent = copy("התמונה עוד לא נטענה. נגנו את הסרטון לרגע ונסו שוב.", "The frame is not loaded yet. Play the video for a moment and try again.");
+      return;
+    }
+    notice.textContent = "";
+    const last = Math.min(900_000, Math.ceil(video.duration * 1000) - 1);
+    offset = Math.max(0, Math.min(last, Math.round(video.currentTime * 1000)));
+    canvas.width = Math.min(360, video.videoWidth);
+    canvas.height = Math.round(canvas.width * video.videoHeight / video.videoWidth);
+    // A video that never played can report a frame and still draw nothing.
+    // Seeking to the same moment makes the browser present it.
+    if (!draw(video)) {
+      video.addEventListener("seeked", () => { if (video.isConnected && !frame.hidden) draw(video); }, { once: true });
+      video.currentTime = video.currentTime;
+    }
+    for (const [side, value] of Object.entries(crop)) guide.style[side] = value + "%";
+    time.textContent = (offset / 1000).toFixed(1) + copy(" שניות", " s");
+    frame.hidden = clear.hidden = false;
+    onChange();
+  });
+  clear.addEventListener("click", () => {
+    reset();
+    onChange();
+    use.focus();
+  });
+  return {
+    reset,
+    sync(available, busy) {
+      root.hidden = !available;
+      use.disabled = clear.disabled = busy;
+    },
+    value: () => root.hidden ? undefined : offset,
+  };
+}

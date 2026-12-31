@@ -1,4 +1,4 @@
-import { formatMediaBytes } from "./social-transfer.js?v=20261224transfer3";
+import { formatMediaBytes } from "./social-transfer.js?v=20261231social2";
 
 // Meta's published ceilings are decimal. An older server may express the
 // same photo caps in binary units. Always take the smaller advertised limit.

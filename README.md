@@ -284,6 +284,16 @@ For Threads, choose one JPEG or PNG up to 8 MB or one MP4 up to 1 GB and five mi
 
 To exercise connection, upload, retry and scheduling against local fakes, run `node --test --test-name-pattern="Threads" scripts/social-composer.test.mjs scripts/social-media-browser.test.mjs`.
 
+### TikTok drafts, content checks and Instagram rows
+
+TikTok sends a video to the brand account's inbox as a draft, and a person finishes the post in the TikTok app. Consent uses its own [callback](dashboard/social-media/tiktok-callback/index.html) and is separate from the other networks. The tile stays unavailable until the server offers TikTok delivery and the account is connected.
+
+Before approval the composer reads the video's length and dimensions and explains any limit a selected network would exceed. It requires an answer about AI-generated content and offers the version's language, separate text for each network and an Instagram cover frame. History links to published posts and can release a scheduled post that was never sent.
+
+When availability includes `rowsEnabled: true`, founders can publish three approved videos as one Instagram row with English in the middle. The server stops the row on any failure and waits for a decision to continue or cancel.
+
+These parts are covered by `npm run test:social-media` with simulated providers.
+
 ### YouTube tutorial queue
 
 When Social Media availability includes `tutorialQueueEnabled: true`, founders can inspect the shared queue in [Social Media](dashboard/social-media/index.html). **Refresh** reads `GET /api/v1/social-media/tutorials`. **Pause queue** and **Resume queue** send `PUT` to that path with the requested `enabled` state and the last observed `version`. If the request fails, the dashboard checks the server state before another decision. A connected channel that needs playlist permission offers **Authorize playlists** through Google.
