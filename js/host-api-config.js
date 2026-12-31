@@ -12,3 +12,7 @@ export const hostApiBaseUrl = isLocalStaging
     : "https://api.wifigate.io";
 
 export const profileApiBaseUrl = hostApiBaseUrl;
+
+// Enable only after the public GET /api/v1/tutorials/:language is deployed.
+// Older backends serve the static homepage links without any catalog request.
+export const homeTutorialsEnabled = false;

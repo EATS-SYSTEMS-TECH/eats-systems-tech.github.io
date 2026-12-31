@@ -14,7 +14,8 @@ import { renderPlatformLanguage } from "./platform-language.js?v=20261222bars1";
 import { createManagerProfile } from "./manager-profile.js?v=20261225lang1";
 import { clearProductSwitcher, renderProductSwitcher } from "./product-switcher.js?v=20261225bars1";
 import { mountRoleGuideButton } from "./role-guide.js";
-import { mountYoutubeConnection } from "./social-youtube.js?v=20261222ytupload1";
+import { mountYoutubeConnection } from "./social-youtube.js?v=20261231tutorials1";
+import { mountTutorialQueue } from "./social-tutorials.js?v=20261231tutorials1";
 import { mountMetaConnection } from "./social-meta.js?v=20261223fb1";
 import { mountLinkedInConnection } from "./social-linkedin.js?v=20261224linkedin1";
 import { mountThreadsConnection, threadsDestination, threadsVideoSeconds } from "./social-threads.js?v=20261224threads1";
@@ -45,6 +46,7 @@ let generation = 0;
 let historyView;
 let calendar;
 let youtubeStatus;
+let tutorialQueue;
 let metaConnection;
 let linkedinStatus;
 let disposeLinkedIn;
@@ -610,6 +612,8 @@ initializeSiteAuth(async (identity) => {
   document.querySelector(".social-connections").hidden = true;
   calendar?.dispose();
   calendar = undefined;
+  tutorialQueue?.dispose();
+  tutorialQueue = undefined;
   youtubeStatus = undefined;
   metaConnection = undefined;
   disposeLinkedIn?.();
@@ -680,8 +684,13 @@ initializeSiteAuth(async (identity) => {
     if (result.schedulingEnabled === true && result.delivery?.mode === "live" && Array.isArray(result.selectablePlatforms)) {
       calendar = mountSocialCalendar(user, language, copy, updateForm, () => historyView?.refresh());
     }
+    if (result.tutorialQueueEnabled === true) {
+      tutorialQueue = mountTutorialQueue(byId("social-tutorials"), user, language, copy);
+    }
     if (result.youtubeConnectionEnabled) mountYoutubeConnection(byId("social-youtube-connection"), user, copy, youtubeDestination?.publishingEnabled, state => {
       if (ticket === generation) { youtubeStatus = state; updateForm(); }
+    }, () => {
+      if (ticket === generation) tutorialQueue?.refresh();
     });
     // Older servers accept only media and text. Reveal the picker once the server can save it.
     platformField.hidden = !Array.isArray(access.selectablePlatforms);

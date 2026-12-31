@@ -7,6 +7,7 @@ import { loadHomeCopy, readHtmlTemplate, setBodyDirection } from './localized-bu
 import { applyHomepageCopy } from './localized-builder-content.mjs';
 import { installHomeFeatureCards } from './homepage-feature-grid.mjs';
 import { HOME_TUTORIALS, installHomeTutorials } from './homepage-tutorials.mjs';
+import { publishedEpisodes } from '../js/home-tutorials.js';
 
 const template = await readHtmlTemplate('templates/index.template.html');
 const copies = await loadHomeCopy(SITE_LANGUAGES);
@@ -26,6 +27,7 @@ function render(locale, tutorials) {
 
 function checkCards(section, code, tutorials, expectedLanguages) {
   const copy = copies[code];
+  assert.equal(section.attr('data-play-label'), `${copy.hero.media.play} · YouTube · ${languageNameIn(code, code)}`);
   assert.equal(section.find('iframe, video, [src]').length, 0, code);
   const cards = section.find('.tutorial-card');
   assert.equal(cards.length, 6, code);
@@ -56,6 +58,21 @@ function checkCards(section, code, tutorials, expectedLanguages) {
     assert.equal(status.text(), `YouTube · ${language.toUpperCase()}`);
   }
 }
+
+test('the live catalog fails closed on mismatched scripts, ambiguous episodes or invalid YouTube IDs', () => {
+  const language = 'zh-Hant';
+  const first = { language, episode: '01', videoId: sample.videoIds[0], playlistId: sample.playlistId };
+  const last = { ...first, episode: '06', videoId: sample.videoIds[5] };
+  const parse = (...items) => publishedEpisodes({language, items}, language);
+  assert.equal(parse(last, first).get('06'), last);
+  assert.equal(publishedEpisodes({ language: 'zh-Hans', items: [first] }, language), undefined);
+  for (const change of [
+    {language: 'zh-Hans'}, {language: 'zh-hant'}, {episode: 6}, {episode: '07'}, {episode: '01'},
+    {videoId: first.videoId}, {videoId: 'invalid&v=x'}, {videoId: 12345678901},
+    {playlistId: 'PL?list=test'}, {playlistId: 'PL_other_list'},
+  ]) assert.equal(parse(first, {...last, ...change}), undefined);
+  assert.equal(parse(null), undefined);
+});
 
 test('published tutorials match each homepage language and fall back to English per slot', () => {
   assert.equal(copies.en.productGuide.items[5], 'Opening method');

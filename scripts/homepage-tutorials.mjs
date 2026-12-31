@@ -62,6 +62,9 @@ export function installHomeTutorials($, copy, locale, tutorials = HOME_TUTORIALS
   if (cards.length !== 6) throw Error('Expected six homepage tutorials');
   validateTutorials(tutorials);
 
+  // The optional live catalog changes only the destination and language.
+  // Keep the accessible playback label in the language of this page.
+  $('#tutorial-videos').attr('data-play-label', `${copy.hero.media.play} · YouTube · ${languageNameIn(locale, locale)}`);
   const local = tutorials[locale];
   cards.each((index, node) => {
     const language = local?.playlistId && local.videoIds[index] ? locale : 'en';

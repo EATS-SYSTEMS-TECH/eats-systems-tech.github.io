@@ -89,6 +89,7 @@ test("founder opens Social Media and approves a staged image from the dashboard"
   }
   assert.equal(await page.locator("#social-time").isHidden(), true);
   assert.equal(await page.locator("#social-agenda").isHidden(), true);
+  assert.equal(await page.locator("#social-tutorials").isHidden(), true);
   assert.equal(await page.locator("#social-platforms input:checked").count(), 3);
   assert.equal(await page.getByRole("checkbox", { name: "TikTok" }).isDisabled(), true);
   await page.locator("#social-caption").fill("Reset me");

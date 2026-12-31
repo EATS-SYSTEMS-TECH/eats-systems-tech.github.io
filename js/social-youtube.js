@@ -23,7 +23,7 @@ function loadGoogle() {
   return googleLibrary;
 }
 
-export function mountYoutubeConnection(container, user, copy, publishingEnabled = false, onState = () => {}) {
+export function mountYoutubeConnection(container, user, copy, publishingEnabled = false, onState = () => {}, onChange = () => {}) {
   const section = document.createElement("section");
   const title = document.createElement("h2");
   const status = document.createElement("p");
@@ -54,6 +54,11 @@ export function mountYoutubeConnection(container, user, copy, publishingEnabled 
     if (!current) {
       button(copy("טעינה מחדש", "Reload"), refresh);
     } else if (current.status === "connected") {
+      if (current.tutorialsReady === false) {
+        if (!message) status.textContent += copy(" נדרש אישור נוסף לניהול פלייליסטים.", " Playlist access needs additional consent.");
+        if (oauth) button(copy("אישור גישה לפלייליסטים", "Authorize playlists"), requestConsent);
+        else button(copy("טעינה מחדש", "Reload"), refresh);
+      }
       button(copy("בדיקת החיבור", "Verify connection"), () => change("verify"));
       button(copy("ניתוק מהדשבורד", "Disconnect from dashboard"), () => change("disconnect"));
     } else if (oauth) {
@@ -68,7 +73,10 @@ export function mountYoutubeConnection(container, user, copy, publishingEnabled 
     let message;
     try {
       current = await getYoutubeConnection(user);
-      if (active() && current.status !== "connected") oauth = await loadGoogle();
+      if (active() && (current.status !== "connected" || current.tutorialsReady === false)) {
+        oauth = await loadGoogle().catch(() => undefined);
+        if (!oauth) message = copy("טעינת Google נכשלה. נסו שוב.", "Google could not load. Try again.");
+      }
     } catch {
       current = undefined;
       message = copy("טעינת החיבור נכשלה. אפשר לנסות שוב.", "Unable to load the connection. Try again.");
@@ -85,7 +93,8 @@ export function mountYoutubeConnection(container, user, copy, publishingEnabled 
       const result = await changeYoutubeConnection(user, action, current.version, code);
       if (!active()) return;
       current = { ...current, ...result };
-      if (current.status !== "connected" && !oauth) oauth = await loadGoogle();
+      onChange();
+      if ((current.status !== "connected" || current.tutorialsReady === false) && !oauth) oauth = await loadGoogle();
       busy = false;
       render();
     } catch (error) {

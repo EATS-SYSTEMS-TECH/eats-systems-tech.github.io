@@ -284,6 +284,16 @@ For Threads, choose one JPEG or PNG up to 8 MB or one MP4 up to 1 GB and five mi
 
 To exercise connection, upload, retry and scheduling against local fakes, run `node --test --test-name-pattern="Threads" scripts/social-composer.test.mjs scripts/social-media-browser.test.mjs`.
 
+### YouTube tutorial queue
+
+When Social Media availability includes `tutorialQueueEnabled: true`, founders can inspect the shared queue in [Social Media](dashboard/social-media/index.html). **Refresh** reads `GET /api/v1/social-media/tutorials`. **Pause queue** and **Resume queue** send `PUT` to that path with the requested `enabled` state and the last observed `version`. If the request fails, the dashboard checks the server state before another decision. A connected channel that needs playlist permission offers **Authorize playlists** through Google.
+
+The server handles publication independently of the browser. The daily count uses Israel time and the limit of ten applies across all languages combined. Uploaded and linked counts cover queued videos only. A video can be uploaded before its playlist and homepage link are ready. Check the server configuration, video files or channel permissions indicated by the queue before enabling it.
+
+The [static tutorial catalog](scripts/homepage-tutorials.mjs) supplies six cards per homepage, with English fallback per missing episode. After deploying the public catalog endpoint, set `homeTutorialsEnabled` to `true` in [the API configuration](js/host-api-config.js) and publish that file. This switch needs no locale rebuild. The browser then reads `GET /api/v1/tutorials/:language` without credentials and updates only published episodes matching the full page language, including `pt-BR`, `zh-Hans` and `zh-Hant`. Missing, invalid or unavailable results leave the static links intact. Turning the switch off restores static behavior independently of queue publication.
+
+Run `npm run build:api` and `npm run build:locales` when changing the client or generated pages. Run `node --test scripts/homepage-tutorials.test.mjs scripts/tutorial-queue-browser.test.mjs` to check the catalog, rollout switch, founder controls and consent with local fixtures.
+
 ## Roles & access (Host, Pay, Manager)
 
 `js/role-guide.js` with `css/role-guide.css` is the single explanation of the WIFIGATE For Business role hierarchy, in English and Hebrew. Personal product access and organization membership are separate. Host and Manager retain their **platform plan** roles: **Admin** (billing-exempt WIFIGATE operator) or **User** (the subscribing customer). Pay **Admin** and **User** provide personal product access; a platform administrator assigns Pay User access without creating a subscription or changing billing. Each product separately assigns an **organization role** per organization: **owner**, **admin**, **staff** or **viewer** (free; membership does not grant personal product access, and billing is never an organization permission).

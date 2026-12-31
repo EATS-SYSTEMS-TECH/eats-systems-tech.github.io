@@ -17,6 +17,7 @@ export function socialMediaAvailability(user: FirebaseUser) {
     selectablePlatforms?: string[];
     destinations?: {platform: string; account: string; connectionAvailable: boolean; mediaTypes: string[]; publishingEnabled: boolean; liveCaptionRequired?: boolean; captionLimit?: number; photoLimit?: number; videoLimit?: number; maxVideoSeconds?: number; privacy?: YoutubeDetails["privacy"][]}[];
     youtubeConnectionEnabled?: boolean;
+    tutorialQueueEnabled?: boolean;
     metaConnectionEnabled?: boolean;
     linkedinConnectionEnabled?: boolean;
     threadsConnectionEnabled?: boolean;
@@ -29,6 +30,7 @@ export function socialMediaAvailability(user: FirebaseUser) {
 export type YoutubeConnection = {
   status: "connected" | "disconnected" | "needs_reconnect";
   channelId: string; handle: string; version: number; verifiedAt: string | null;
+  tutorialsReady?: boolean;
 };
 const youtubeAccountPath = base + "/accounts/youtube";
 
@@ -40,6 +42,29 @@ export function changeYoutubeConnection(user: FirebaseUser, action: "connect" | 
   return authenticatedRequest<YoutubeConnection>(profileApi, user, {
     url: action === "disconnect" ? youtubeAccountPath : youtubeAccountPath + "/" + action,
     method: action === "disconnect" ? "DELETE" : "POST", data: {version, ...(code ? {code} : {})},
+  });
+}
+
+type TutorialQueue = {
+  enabled: boolean;
+  version: number;
+  ready: boolean;
+  total: number;
+  linked: number;
+  uploaded: number;
+  today: number;
+  dailyLimit: number;
+  next: { language: string; episode: string } | null;
+  issue: string | null;
+};
+
+export function getTutorialQueue(user: FirebaseUser) {
+  return authenticatedRequest<TutorialQueue>(profileApi, user, { method: "GET", url: base + "/tutorials" });
+}
+
+export function setTutorialQueue(user: FirebaseUser, enabled: boolean, version: number) {
+  return authenticatedRequest<TutorialQueue>(profileApi, user, {
+    method: "PUT", url: base + "/tutorials", data: { enabled, version },
   });
 }
 

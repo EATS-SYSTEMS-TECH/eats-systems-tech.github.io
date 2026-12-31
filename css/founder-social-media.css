@@ -190,6 +190,23 @@ body[data-product="social-media"] .platform-shell { padding: 0; }
 .agenda-day article small { margin-inline-start: .7rem; font-weight: 700; }
 #main-content .agenda-day p { font-size: .9rem; margin-block-start: .45rem; }
 .agenda-actions { margin-block-start: .6rem; flex-wrap: wrap; }
+#social-tutorials:not([hidden]) {
+  display: grid; gap: .85rem; margin-block-start: 1.5rem; padding: clamp(.9rem, 2vw, 1.4rem);
+  border: 1px solid var(--social-line); background: #f7faff; border-radius: var(--social-radius);
+}
+.tutorial-heading, .tutorial-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }
+#main-content .tutorial-heading h2 { font-size: 1.2rem; }
+.tutorial-heading strong { border-radius: 2rem; color: #355075; background: #e2ebf8; padding: .26rem .72rem; font-size: .82rem; }
+.tutorial-heading [data-tone=active] { color: #126047; background: #dbf6eb; }
+.tutorial-heading [data-tone=warning] { color: #805112; background: #ffefcb; }
+#main-content #social-tutorials p { font-size: .92rem; }
+#main-content #social-tutorials p[role=status] { color: #805112; }
+#social-tutorials dl:not([hidden]) { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: .8rem; margin: 0; }
+#social-tutorials dt { color: var(--social-muted); font-size: .85rem; }
+#social-tutorials dd { color: #183d77; margin: .2rem 0 0; font-weight: 700; font-size: 1.08rem; font-variant-numeric: tabular-nums; }
+[dir=rtl] #social-tutorials dd[dir=ltr] { text-align: right; }
+#main-content .tutorial-actions button:first-child:enabled { color: white; background: var(--social-accent); border-color: var(--social-accent); }
+#main-content .tutorial-actions button:first-child:enabled:hover { background: #1247b8; }
 .social-connections { gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
 .youtube-connection section { height: 100%; padding: 1.05rem; border: 1px solid var(--social-line); border-radius: 13px; }
 .youtube-connection section > div { display: flex; flex-wrap: wrap; gap: .5rem; margin-block-start: .85rem; }
@@ -215,6 +232,7 @@ body[data-product="social-media"] .platform-shell { padding: 0; }
   #social-approve { flex: 1 1 auto; }
 }
 @media(max-width: 560px) {
+  #social-tutorials dl:not([hidden]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .social-media { padding-inline: .63rem; }
   .social-media .portal-panel { padding-inline: .85rem; border-radius: 16px; }
   .platform-options { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .5rem; }

@@ -149,6 +149,7 @@ async function versionedPageAsset(file) {
 async function buildHomePages(homeData) {
   const source = await readHtmlTemplate(template('index')), entries = [];
   const stylesheet = await versionedPageAsset('css/home-en.css');
+  const tutorialScript = await versionedPageAsset('js/home-tutorials.js');
   for (const { code: locale } of homeData.localeOptions) {
     const $ = cheerio.load(source, { decodeEntities: false }), copy = homeData.homepageCopies[locale];
     $('head > link[href*="css/home-en.css"]').attr('href', stylesheet);
@@ -158,6 +159,7 @@ async function buildHomePages(homeData) {
     updateFooterStaticUi($, locale, copy.footer); updateHomeStaticUi($, copy, getBundle(homeData.accessibilityCopy, locale), locale);
     rewriteFooterLegalLinks($, locale); updateHomeWhereLinks($, locale); applyHomepageCopy($, copy, locale);
     installHomeTutorials($, copy, locale);
+    $('body').append($('<script>').attr({ type: 'module', src: buildAssetPrefix(locale, 'home') + tutorialScript }));
     // Each feature card links to its own page through its small arrow only.
     installFeatureArrows($, { pages: Object.fromEntries(Object.entries(featureCardPages(AUTO_OPEN_PAGE_KEY)).map(([card, key]) => [card, buildPagePath(locale, key)])) });
     applyHomeSceneMedia($, { scene: homeData.sceneMedia.get('homepage-montage'), assetPrefix: buildAssetPrefix(locale, 'home'), copy: copy.hero.media });
