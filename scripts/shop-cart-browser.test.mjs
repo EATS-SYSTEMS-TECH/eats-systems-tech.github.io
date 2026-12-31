@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright-core";
+import { defaultCurrency, displayPrice } from "../js/shop-money.js";
 
 const origin = process.env.SITE_URL || "http://127.0.0.1:8000";
 const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || "msedge", headless: true });
@@ -41,9 +42,16 @@ try {
     assert.equal(await page.locator(".site-cart__count").textContent(), "4");
     await page.locator(".site-cart__item[data-product='wifigate-manager'] .site-cart__remove").click();
     assert.equal(await page.locator(".site-cart__count").textContent(), "3");
-    const drawerText = await page.locator(".site-cart__drawer").innerText();
-    assert.ok(drawerText.includes(locale === "he" ? "₪3,840" : "$1,167"), "Three Building M gates are totalled in the page's currency");
-    assert.doesNotMatch(drawerText, locale === "he" ? /[€$£]\s*\d/ : /[€₪£]\s*\d|\d\s*[€₪£]/, "One currency is shown");
+    const currency = page.locator(".site-cart__drawer select[data-shop-currency]");
+    assert.equal(await currency.inputValue(), "auto");
+    const total = page.locator(".site-cart__subtotal strong");
+    assert.equal(await total.textContent(), displayPrice(1167, defaultCurrency(locale)), "Three Building M gates use the page language");
+    await currency.selectOption("EUR");
+    assert.equal(await total.textContent(), displayPrice(1167, "EUR"));
+    assert.equal(await page.locator("main select[data-shop-currency]").inputValue(), "EUR");
+    await currency.selectOption("USD");
+    assert.equal(await total.textContent(), "$1,167");
+    assert.deepEqual(await page.locator(".site-cart__item-price").allTextContents(), ["$1,167"]);
     // A tampered cookie keeps only known products within their limits; the retired "wifigate" id is unknown.
     await context.addCookies([{ name: "wifigate_cart", value: encodeURIComponent("wifigate:3,wifigate-building:999,unknown:3,wifigate-manager:4"), url: origin }]);
     await page.reload({ waitUntil: "networkidle" });
@@ -59,7 +67,8 @@ try {
     await page.waitForSelector(".shop-order__layout:not([hidden])");
     assert.equal(await page.locator("meta[name='robots']").getAttribute("content"), "noindex, follow", "The order page is not indexed");
     assert.deepEqual(await page.locator(".shop-order-item").evaluateAll((rows) => rows.map((row) => row.dataset.product)), ["wifigate-building", "wifigate-manager"]);
-    assert.equal(await page.locator(".shop-order-item[data-product='wifigate-building'] .shop-order-item__quantity").textContent(), locale === "he" ? "× 50₪64,000" : "× 50$19,450", "The line shows its quantity and total");
+    assert.equal(await page.locator("main select[data-shop-currency]").inputValue(), "USD", "The drawer choice survives reload and navigation");
+    assert.equal(await page.locator(".shop-order-item[data-product='wifigate-building'] .shop-order-item__quantity").textContent(), "× 50$19,450", "The line shows its quantity and dollar total");
     // Without the shop API (not deployed here) the order is the plain WhatsApp
     // link: no details form, no blank tab, no order request.
     const shopRequests = [];

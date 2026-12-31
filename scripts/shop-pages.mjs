@@ -5,7 +5,9 @@
 // when live availability (js/shop-stock.js) says otherwise.
 import { isPageHidden } from "../js/hidden-pages.js";
 import { cartProduct, hasRfVariant, soldOutLabel } from "../js/cart-cookie.js";
-import { formatPrice, pageCurrency, unitPrice } from "../js/shop-prices.js";
+import { unitPrice } from "../js/shop-prices.js";
+import { defaultCurrency, displayPrice } from "../js/shop-money.js";
+import { currencyCopy } from "../js/shop-currency-copy.js";
 import { shopCoverLabels } from "./shop-cover-labels.mjs";
 import { ORDER_COPY, orderCopy } from "../js/shop-order-copy.js";
 import { RTL_LANGUAGES, SITE_LANGUAGES } from "../js/site-languages.js";
@@ -384,11 +386,9 @@ function renderActions(copy, { href, label, details, name, productId, detailsCla
 }
 
 // The price of one controller; remote support costs the same.
-// js/site-cart.js shows shekels instead on a device in Israel.
 function renderPrice(productId, locale) {
-  const currency = pageCurrency(locale);
-  const price = unitPrice(productId, currency);
-  return price === null ? "" : `<p class="shop-price" data-price-product="${productId}">${formatPrice(price, currency)}</p>`;
+  const price = unitPrice(productId);
+  return price === null ? "" : `<p class="shop-price" data-price-product="${productId}">${displayPrice(price, defaultCurrency(locale))}</p>`;
 }
 
 const renderList = (className, items) => `<p class="${className}">${items.map((item) => `<span>${item}</span>`).join("")}</p>`;
@@ -598,6 +598,10 @@ function renderGallery(product, line, locale, copy) {
   </div>`;
 }
 
+function shopToolbar(locale, breadcrumb) {
+  return `<div class="shop-toolbar">${breadcrumb}<noscript>${escapeHtml(currencyCopy(locale).note)}</noscript></div>`;
+}
+
 function renderBreadcrumb(locale, copy, product) {
   return `<nav class="shop-breadcrumb" aria-label="${escapeHtml(copy.breadcrumb || (locale === "he" ? "מיקום באתר" : "Breadcrumb"))}"><ol><li><a href="${localePath(locale)}">${copy.home}</a></li><li>${product ? `<a href="${localePath(locale, "shop")}">${copy.shop}</a>` : `<span aria-current="page">${copy.shop}</span>`}</li>${product ? `<li><span aria-current="page" dir="ltr">${product.name}</span></li>` : ""}</ol></nav>`;
 }
@@ -622,7 +626,7 @@ export function getShopPageContent(locale, productId = null) {
       description: copy.catalogDescription,
       contentLang,
       breadcrumbs,
-      main: `${renderBreadcrumb(locale, copy)}<header class="shop-heading"><p class="shop-eyebrow">${copy.eyebrow}</p><h1 class="shop-heading__title">${copy.heading.map((line) => `<span>${line}</span>`).join(" ")}</h1></header><div class="shop-catalog-meta"><span>${copy.allProducts}</span><span>${copy.products}</span></div>${renderCatalog(locale, copy)}${renderBusiness(locale, copy)}`,
+      main: `${shopToolbar(locale, renderBreadcrumb(locale, copy))}<header class="shop-heading"><p class="shop-eyebrow">${copy.eyebrow}</p><h1 class="shop-heading__title">${copy.heading.map((line) => `<span>${line}</span>`).join(" ")}</h1></header><div class="shop-catalog-meta"><span>${copy.allProducts}</span><span>${copy.products}</span></div>${renderCatalog(locale, copy)}${renderBusiness(locale, copy)}`,
     };
   }
   const product = entry;
@@ -660,7 +664,7 @@ export function getShopPageContent(locale, productId = null) {
     contentLang,
     breadcrumbs,
     product,
-    main: `${renderBreadcrumb(locale, copy, product)}
+    main: `${shopToolbar(locale, renderBreadcrumb(locale, copy, product))}
       <article class="shop-product-detail" data-product="${product.id}" style="--line-accent:${product.accent}">
         ${renderGallery(product, line, locale, copy)}
         <div class="shop-product-info">${category}<h1 dir="ltr">${product.name}</h1>${renderPrice(product.id, locale)}${renderSoldOut(copy, product.id)}${futureHardware ? `<p class="shop-product-info__hardware">${copy.largeHardware}</p>` : ""}${headline}${allInOne ? `<p class="shop-all-in-one-summary">${line.summary}</p>` : ""}<p class="shop-product-info__description">${line.audience}</p>${exceptionNote}${shutter ? `<a class="shop-product-info__more" href="${localePath(locale, "roller-shutters")}">${copy.shutterMore}</a>` : ""}
@@ -711,7 +715,7 @@ export function getShopOrderPageContent(locale) {
     description: order.description,
     contentLang: locale,
     breadcrumbs: [copy.home, copy.shop, order.crumb],
-    main: `${breadcrumb}
+    main: `${shopToolbar(locale, breadcrumb)}
       <div class="shop-order" data-order-copy="${runtime}">
         <header class="shop-order__hero">
           <div class="shop-order__intro">
@@ -736,6 +740,7 @@ export function getShopOrderPageContent(locale) {
               <div><dt>${escapeHtml(order.couponDiscount)}</dt><dd class="shop-order-coupon__discount" dir="ltr"></dd></div>
               <div><dt>${escapeHtml(order.couponTotal)}</dt><dd class="shop-order-coupon__total" dir="ltr"></dd></div>
             </dl>
+            <div class="shop-order__usd-total" aria-live="polite" hidden><span>${escapeHtml(currencyCopy(locale).total)}</span><strong dir="ltr"></strong></div>
             <form class="shop-order__coupon" novalidate hidden>
               <div class="shop-order-coupon__field">
                 <label for="shop-order-coupon">${escapeHtml(order.couponLabel)}</label>

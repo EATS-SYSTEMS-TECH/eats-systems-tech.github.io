@@ -214,6 +214,23 @@
   font-size: 0.875rem;
 }
 .shop-order__price strong { color: #344054; font-weight: 600; }
+.shop-order__usd-total:not([hidden]) {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .75rem;
+  padding-block: .9rem;
+  margin-bottom: 1rem;
+  border-block: 1px solid #dce2eb;
+  color: var(--order-ink);
+  font-weight: 600;
+}
+.shop-order__usd-total strong { font-size: 1.15rem; }
+.shop-order__price strong, .shop-order-item__quantity strong {
+  direction: ltr;
+  unicode-bidi: isolate;
+  overflow-wrap: anywhere;
+}
 .shop-order__discounted { display: grid; gap: 8px; margin: -8px 0 18px; font-size: 0.875rem; }
 .shop-order__discounted[hidden], .shop-order__coupon[hidden], .shop-order__coupon [hidden] { display: none; }
 .shop-order__discounted > div { display: flex; justify-content: space-between; gap: 12px; }

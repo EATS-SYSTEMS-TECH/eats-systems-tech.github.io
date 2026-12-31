@@ -8,7 +8,8 @@ import { startSite } from "./platform-test-fixtures.mjs";
 import { SITE_LANGUAGES } from "./site-languages.mjs";
 import { isPageHidden } from "../js/hidden-pages.js";
 
-import { buildings, families, future, localePrices, mainLines, offline, pricesIls, products, shutter, soldOutProducts } from "./shop-catalog-fixture.mjs";
+import { defaultCurrency, displayPrice } from "../js/shop-money.js";
+import { buildings, catalogPrice, families, future, mainLines, offline, products, shutter, soldOutProducts } from "./shop-catalog-fixture.mjs";
 const widths = [360, 390, 1440];
 const hostHidden = isPageHidden("wifigate-host");
 const detailPhotoPaths = (product) => families.shutters.includes(product)
@@ -69,9 +70,9 @@ async function assertSharedCatalog(page, locale, width, product) {
   assert.equal(await content.getAttribute("lang"), locale);
   assert.equal(await content.getAttribute("dir"), ["he", "ar"].includes(locale) ? "rtl" : "ltr");
   assert.equal(await page.locator(".shop-main h1").count(), 1);
+  assert.equal(await page.locator("main select[data-shop-currency]").inputValue(), "auto");
   assert.deepEqual(await page.locator(".shop-main .shop-price:visible").allTextContents(),
-    (product ? [product] : products).filter((id) => localePrices(locale)[id]).map((id) => localePrices(locale)[id]), "Every priced product shows its price");
-  assert.doesNotMatch(await page.locator(".shop-main").innerText(), locale === "he" ? /[€$£]\s*\d/ : /[€₪£]\s*\d|\d\s*[€₪£]/, "One currency is shown");
+    (product ? [product] : products).map((id) => catalogPrice(id, defaultCurrency(locale))), "Every price follows the page language");
   const home = locale === "he" ? "/he/" : locale === "en" ? "/" : `/${locale.toLowerCase()}/`;
   assert.equal(await page.locator(".shop-purchase:visible").count(), product && !soldOut ? 1 : 0,
     "Only available details pages show an add-to-cart control");
@@ -396,16 +397,19 @@ test("mobile catalog swipes change only the touched card and preserve scroll and
       await assertSlide(0);
       await media.scrollIntoViewIfNeeded();
       const beforeScroll = await page.evaluate(() => scrollY);
+      // Chromium can report the same rounded scrollY for several frames while
+      // momentum is still active. A tap then stops the scroll instead of opening
+      // the product, so observe scrollend from the start of the gesture.
+      const gesture = await page.evaluateHandle(() => {
+        const state = { ended: false };
+        document.addEventListener("scrollend", () => { state.ended = true; }, { once: true });
+        return state;
+      });
       await swipe(0, -108);
       await page.waitForFunction((before) => scrollY > before, beforeScroll);
       await assertSlide(0);
-
-      // Wait for the vertical swipe to finish. A tap during momentum
-      // scrolling can stop the scroll without activating the link.
-      await page.waitForFunction(() => new Promise((resolve) => {
-        const y = scrollY;
-        setTimeout(() => resolve(scrollY === y), 400);
-      }));
+      await page.waitForFunction((state) => state.ended, gesture);
+      await gesture.dispose();
       await Promise.all([page.waitForURL(origin + shopPath(locale, product)), slides.nth(0).tap()]);
     } finally {
       await context.close();
@@ -818,13 +822,12 @@ test("Sensitive area S and M are sold only together with L, also when the API co
   }
 });
 
-test("the cart and the order page add up prices in the page's currency", async (t) => {
+test("the cart and order display local estimates and retain the USD total", async (t) => {
   const { origin, browser } = await startSite(t);
-  for (const [locale, arranged, home, buildings, sum, larger] of [
-    ["en", "To be arranged with our team", "$149", "$778", "$927", "$1,705"],
-    ["he", "יתואם מול הצוות", "₪490", "₪2,560", "₪3,050", "₪5,610"]]) {
+  for (const [locale, arranged] of [["en", "To be arranged with our team"], ["he", "יתואם מול הצוות"]]) {
     const { page, context, pageErrors } = await openShop(browser, origin, locale, 390, undefined, { api: availabilityReply({ configured: false }) });
     try {
+      const amount = (dollars) => displayPrice(dollars, defaultCurrency(locale));
       const total = page.locator(".site-cart__subtotal strong");
       await page.evaluate(() => { window.WIFIGATE_CART.addItem({ productId: "wifigate-manager" }); window.WIFIGATE_CART.open(); });
       assert.equal(await total.textContent(), arranged, "A subscription alone has no shop price");
@@ -832,14 +835,18 @@ test("the cart and the order page add up prices in the page's currency", async (
         window.WIFIGATE_CART.addItem({ productId: "wifigate-building", quantity: 2 });
         window.WIFIGATE_CART.addItem({ productId: "wifigate-private-home-rf" });
       });
-      assert.deepEqual(await page.locator(".site-cart__item-price").allTextContents(), [home, buildings], "Remote support costs the same");
-      assert.equal(await total.textContent(), sum);
+      assert.deepEqual(await page.locator(".site-cart__item-price").allTextContents(), [amount(149), amount(778)], "Remote support costs the same");
+      assert.equal(await total.textContent(), amount(927));
       await page.goto(origin + shopPath(locale).replace(/shop\/$/, "shop/order/"));
       await page.locator(".shop-order__layout").waitFor({ state: "visible" });
-      assert.deepEqual(await page.locator(".shop-order-item__quantity strong").allTextContents(), [home, buildings]);
-      assert.equal(await page.locator(".shop-order__price strong").textContent(), sum);
+      assert.deepEqual(await page.locator(".shop-order-item__quantity strong").allTextContents(), [amount(149), amount(778)]);
+      assert.equal(await page.locator(".shop-order__price strong").textContent(), amount(927));
+      const dollars = page.locator(".shop-order__usd-total strong");
+      assert.equal(await dollars.isVisible(), true);
+      assert.equal(await dollars.textContent(), "$927");
       await page.evaluate(() => window.WIFIGATE_CART.setQuantity("wifigate-building", 4));
-      assert.equal(await page.locator(".shop-order__price strong").textContent(), larger, "The order page follows the cart");
+      assert.equal(await page.locator(".shop-order__price strong").textContent(), amount(1705), "The order page follows the cart");
+      assert.equal(await dollars.textContent(), "$1,705");
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0);
       assert.deepEqual(pageErrors, []);
     } finally { await context.close(); }
@@ -1168,37 +1175,67 @@ async function fillCouponDelivery(form, country = "IL") {
   }
 }
 
-test("customers in Israel see shekels, and the delivery country sets an order's currency", async (t) => {
+test("a manual currency follows the visitor across languages, products and reloads until reset", async (t) => {
+  const { origin, browser } = await startSite(t);
+  const { page, context, pageErrors } = await openShop(browser, origin, "he", 390, undefined, { timezoneId: "UTC" });
+  t.after(() => context.close());
+  const picker = page.locator("main select[data-shop-currency]");
+  const drawer = page.locator(".site-cart__drawer select[data-shop-currency]");
+  const amounts = page.locator(".shop-price:visible");
+  const check = async (choice, currency, ids = products) => {
+    assert.equal(await picker.inputValue(), choice);
+    assert.equal(await drawer.inputValue(), choice);
+    assert.deepEqual(await amounts.allTextContents(), ids.map((id) => catalogPrice(id, currency)));
+  };
+  await check("auto", "ILS");
+  await picker.selectOption("EUR");
+  await check("EUR", "EUR");
+  await page.goto(origin + shopPath("en", "wifigate-stay"));
+  await check("EUR", "EUR", ["wifigate-stay"]);
+  await picker.selectOption("JPY");
+  await page.reload();
+  await check("JPY", "JPY", ["wifigate-stay"]);
+  await picker.selectOption("auto");
+  await check("auto", "USD", ["wifigate-stay"]);
+  await page.goto(origin + shopPath("he"));
+  await check("auto", "ILS");
+  assert.deepEqual(pageErrors, []);
+});
+
+test("time zone and delivery country never override the language or selected currency", async (t) => {
   const { origin, browser } = await startSite(t);
   const api = (request) => request.method() === "GET"
     ? { body: { configured: false, shippingVersion: 1 } }
     : { status: 201, body: { order: { id: request.postDataJSON().orderId } } };
-  const shekels = await openShop(browser, origin, "en", 1440, undefined, { api, timezoneId: "Asia/Jerusalem" });
-  try {
-    assert.deepEqual(await shekels.page.locator(".shop-main .shop-price:visible").allTextContents(), products.map((id) => pricesIls[id]));
-    await shekels.page.evaluate(() => window.WIFIGATE_CART.addItem({ productId: "wifigate-stay" }));
-    assert.equal(await shekels.page.locator(".site-cart__subtotal strong").textContent(), "₪490");
-    assert.deepEqual(shekels.pageErrors, []);
-  } finally { await shekels.context.close(); }
-  for (const [locale, start] of [["en", "$149"], ["he", "₪490"]]) {
-    const { page, context, pageErrors } = await openShop(browser, origin, locale, 390, undefined, { api });
+  for (const [locale, timezoneId, width, initial] of [["en", "Asia/Jerusalem", 1440, "USD"], ["he", "UTC", 390, "ILS"]]) {
+    const { page, context, pageErrors, shopApi } = await openShop(browser, origin, locale, width, undefined, { api, timezoneId });
     try {
+      assert.deepEqual(await page.locator(".shop-main .shop-price:visible").allTextContents(), products.map((id) => catalogPrice(id, initial)));
       await page.evaluate(() => window.WIFIGATE_CART.addItem({ productId: "wifigate-stay" }));
+      assert.equal(await page.locator(".site-cart__subtotal strong").textContent(), displayPrice(149, initial));
       const { submit, form } = await continueToOrder(page, origin, locale, capturePopup);
+      const picker = page.locator("main select[data-shop-currency]");
       const shown = () => page.evaluate(() => [".shop-order-item__quantity strong", ".shop-order__price strong", ".site-cart__item-price", ".site-cart__subtotal strong"]
         .map((selector) => document.querySelector(selector).textContent));
-      const all = (price) => [price, price, price, price];
-      assert.deepEqual(await shown(), all(start));
-      for (const [country, price] of [["IL", "₪490"], ["US", "$149"], ["", start], ["IL", "₪490"]]) {
-        await form.locator("[name=country]").selectOption(country);
-        assert.deepEqual(await shown(), all(price), `${locale}: delivery to ${country || "no country yet"}`);
+      for (const choice of ["auto", "EUR", "USD", "ILS", "auto"]) {
+        if (await picker.inputValue() !== choice) await picker.selectOption(choice);
+        const amount = displayPrice(149, choice === "auto" ? initial : choice);
+        for (const country of ["IL", "US", "", "IL"]) {
+          await form.locator("[name=country]").selectOption(country);
+          assert.equal(await picker.inputValue(), choice);
+          assert.deepEqual(await shown(), Array(4).fill(amount), `${locale} in ${timezoneId}: ${choice}, delivery to ${country || "no country yet"}`);
+          assert.equal(await page.locator(".shop-order__usd-total strong").textContent(), "$149");
+        }
       }
       await fillCouponDelivery(form);
       await submit.click();
       await page.waitForFunction(() => window.inquiries.length === 1);
       await page.locator(".shop-order__done").waitFor();
+      const order = shopApi.find(({ path }) => path.endsWith("/orders")).body;
+      assert.deepEqual(Object.keys(order).sort(), ["items", "language", "orderId", "shipping"]);
+      assert.deepEqual(order.items, [{ product: "wifigate-stay", quantity: 1 }]);
       await page.evaluate(() => window.WIFIGATE_CART.addItem({ productId: "wifigate-stay" }));
-      assert.equal((await shown())[3], start, "The next order starts in the page's currency");
+      assert.equal((await shown())[3], displayPrice(149, initial), "The next order uses the restored automatic setting");
       assert.deepEqual(pageErrors, []);
     } finally { await context.close(); }
   }
@@ -1232,11 +1269,21 @@ test("a shared link's coupon is applied, sent with the order and named on WhatsA
       await coupon.locator(".shop-order-coupon__remove").waitFor();
       assert.equal(await coupon.locator(".shop-order-coupon__code").textContent(), "NOA10 · −10%");
       assert.equal(await status.textContent(), copy.couponApplied);
-      assert.deepEqual(await totals.allTextContents(), locale === "he" ? ["−₪128", "₪1,152"] : ["−$38.90", "$350.10"]);
+      const dollars = page.locator(".shop-order__usd-total strong");
+      const picker = page.locator("main select[data-shop-currency]");
+      for (const choice of ["auto", "EUR", "USD"]) {
+        if (choice !== "auto") await picker.selectOption(choice);
+        const currency = choice === "auto" ? defaultCurrency(locale) : choice;
+        const expected = currency === "USD" ? ["−$38.90", "$350.10"]
+          : [`−${displayPrice(38.90, currency)}`, displayPrice(350.10, currency)];
+        assert.deepEqual(await totals.allTextContents(), expected);
+        assert.equal(await dollars.textContent(), "$350.10", "The discounted USD price stays fixed");
+      }
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1));
 
       await coupon.locator(".shop-order-coupon__remove").click();
       assert.equal(await totals.first().isVisible(), false);
+      assert.equal(await dollars.textContent(), "$389");
       assert.equal(await page.evaluate(() => sessionStorage.getItem("wifigate_shop_coupon")), null);
       const input = coupon.locator("input");
       assert.ok(await input.evaluate((node) => node === document.activeElement));
@@ -1275,10 +1322,11 @@ test("a fixed USD coupon applies once, is capped at the priced subtotal and uses
     return { status: 201, body: { order: { id: body.orderId,
       coupon: { code: body.coupon, discountPercent: 0, discountAmountCents: 2050, subtotalCents: 14900, discountCents: 2050, totalCents: 12850 } } } };
   };
-  // In shekels the customer gets the same share off, rounded up to a whole shekel.
-  for (const [locale, shown] of [
-    ["en", { two: ["−$20", "$278"], one: ["−$20", "$129"], huge: ["−$149", "$0"], cents: ["−$20.25", "$128.75"], receipt: ["−$20.50", "$128.50"] }],
-    ["he", { two: ["−₪66", "₪914"], one: ["−₪66", "₪424"], huge: ["−₪490", "₪0"], cents: ["−₪67", "₪423"], receipt: ["−₪68", "₪422"] }]]) {
+  const shown = {
+    two: ["−$20", "$278"], one: ["−$20", "$129"], huge: ["−$149", "$0"],
+    cents: ["−$20.25", "$128.75"], receipt: ["−$20.50", "$128.50"],
+  };
+  for (const locale of ["en", "he"]) {
     const { page, context, shopApi, pageErrors } = await openShop(browser, origin, locale, 320, undefined, { api });
     try {
     await page.goto(origin + shopPath(locale) + "?coupon=save20");
@@ -1292,6 +1340,8 @@ test("a fixed USD coupon applies once, is capped at the priced subtotal and uses
     const remove = page.locator(".shop-order-coupon__remove");
     const totals = page.locator(".shop-order__discounted dd");
     await remove.waitFor();
+    const picker = page.locator("main select[data-shop-currency]");
+    await picker.selectOption("USD");
     assert.equal(await page.locator(".shop-order-coupon__code").textContent(), `SAVE20 · ${shown.two[0]}`);
     assert.deepEqual(await totals.allTextContents(), shown.two);
     await page.evaluate(() => window.WIFIGATE_CART.setQuantity("wifigate-private-home", 1));
@@ -1310,6 +1360,10 @@ test("a fixed USD coupon applies once, is capped at the priced subtotal and uses
       if (code !== "CENTS") await remove.click();
     }
     await fillCouponDelivery(form, locale === "he" ? "IL" : "US");
+    assert.deepEqual(await totals.allTextContents(), shown.cents, "The delivery country leaves the USD coupon unchanged");
+    await picker.selectOption("EUR");
+    assert.deepEqual(await totals.allTextContents(), [`−${displayPrice(20.25, "EUR")}`, displayPrice(128.75, "EUR")]);
+    assert.equal(await page.locator(".shop-order__usd-total strong").textContent(), "$128.75");
     await submit.click();
     const receipt = page.locator(".shop-order__coupon-receipt");
     await receipt.waitFor();

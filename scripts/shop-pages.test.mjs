@@ -13,7 +13,9 @@ import { cartProduct, hasRfVariant, normalizeCart, readCart } from "../js/cart-c
 import { ORDER_COPY } from "../js/shop-order-copy.js";
 import { shippingCopy } from "../js/shop-shipping-copy.js";
 import { privacy } from "./legal/privacy-content.mjs";
-import { added, buildings, families, future, mainLines, offline, localePrices, products, retiredShutters, shutter, soldOutProducts } from "./shop-catalog-fixture.mjs";
+import { defaultCurrency } from "../js/shop-money.js";
+import { currencyCopy } from "../js/shop-currency-copy.js";
+import { added, buildings, catalogPrice, families, future, mainLines, offline, products, retiredShutters, shutter, soldOutProducts } from "./shop-catalog-fixture.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const origin = "https://wifigate.io";
@@ -352,13 +354,20 @@ function assertOrderControls($, main, locale, product) {
   assert.equal(main.find("form, [data-add-to-cart], [data-buy-now]").length, 0,
     "The unavailable catalog exposes no order submission or purchase handler");
   assert.equal(main.find('a[href*="checkout"]').length, 0, "There is no online payment checkout");
+  const currency = defaultCurrency(locale);
   const shownPrices = main.find(".shop-price");
-  assert.deepEqual(shownPrices.map((_, element) => [[$(element).closest("[data-product]").attr("data-product"), $(element).text()]]).get(),
-    (product ? [product] : products).filter((id) => localePrices(locale)[id]).map((id) => [id, localePrices(locale)[id]]), "Each priced product shows its price once, in the page's currency");
+  assert.deepEqual(shownPrices.map((_, element) => [[$(element).closest("[data-product]").attr("data-product"),
+    $(element).attr("data-price-product"), $(element).text()]]).get(),
+    (product ? [product] : products).map((id) => [id, id, catalogPrice(id, currency)]), `${locale}: each price belongs to its product and uses ${currency}`);
   const unpriced = main.clone();
+  const notice = unpriced.find(".shop-toolbar > noscript");
+  assert.equal(notice.length, 1);
+  assert.equal(cheerio.load(notice.html(), {}, false).text(), currencyCopy(locale).note,
+    "The no-script notice explains the USD payment rule in the page language");
+  notice.remove();
   unpriced.find(".shop-price").remove();
   assert.doesNotMatch(unpriced.text(), /[$€₪£¥]\s*\d|\d[\d.,]*\s*[$€₪£¥]|\b(?:USD|ILS|EUR|GBP)\b/,
-    "No other price or currency is shown");
+    "The catalog has no extra prices outside the product rows");
   assert.doesNotMatch(main.text(), /\u2014/, "The shop copy does not use em dash placeholders");
 }
 

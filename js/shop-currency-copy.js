@@ -1,0 +1,48 @@
+// The exchange rate label is followed by the date in the page's language.
+const labels = {
+  en: ["Display currency", "Automatic", "Converted prices are estimates. Payment is in USD only.", "Total in USD", "Exchange rates as of"],
+  es: ["Moneda de visualización", "Automática", "Los precios convertidos son aproximados. Solo se aceptan pagos en USD.", "Total en USD", "Tipos de cambio del"],
+  fr: ["Devise d’affichage", "Automatique", "Les prix convertis sont indicatifs. Le paiement se fait uniquement en USD.", "Total en USD", "Taux de change du"],
+  de: ["Anzeigewährung", "Automatisch", "Umgerechnete Preise sind Richtwerte. Die Zahlung ist nur in USD möglich.", "Gesamtbetrag in USD", "Wechselkurse vom"],
+  he: ["מטבע לתצוגה", "אוטומטי", "המחירים לאחר ההמרה משוערים. התשלום בדולרים אמריקאיים בלבד.", "סה״כ בדולרים אמריקאיים", "שערי חליפין נכון ליום"],
+  nl: ["Weergavevaluta", "Automatisch", "Omgerekende prijzen zijn schattingen. Betalen kan alleen in USD.", "Totaal in USD", "Wisselkoersen op"],
+  it: ["Valuta di visualizzazione", "Automatica", "I prezzi convertiti sono indicativi. Il pagamento avviene solo in USD.", "Totale in USD", "Tassi di cambio del"],
+  pt: ["Moeda de apresentação", "Automática", "Os preços convertidos são indicativos. Só aceitamos pagamentos em USD.", "Total em USD", "Taxas de câmbio de"],
+  "pt-BR": ["Moeda de exibição", "Automática", "Os preços convertidos são estimativas. O pagamento é feito apenas em USD.", "Total em USD", "Taxas de câmbio de"],
+  pl: ["Waluta wyświetlania cen", "Automatycznie", "Przeliczone ceny są orientacyjne. Płatność jest możliwa tylko w USD.", "Razem w USD", "Kursy walut z dnia"],
+  no: ["Visningsvaluta", "Automatisk", "Omregnede priser er veiledende. Betaling skjer kun i USD.", "Totalt i USD", "Valutakurser per"],
+  cs: ["Měna zobrazení", "Automaticky", "Přepočtené ceny jsou orientační. Platit lze pouze v USD.", "Celkem v USD", "Směnné kurzy ke dni"],
+  ru: ["Валюта отображения цен", "Автоматически", "Цены после пересчёта указаны ориентировочно. Оплата только в долларах США.", "Итого в долларах США", "Курсы валют на"],
+  uk: ["Валюта відображення цін", "Автоматично", "Перераховані ціни є орієнтовними. Оплата лише в доларах США.", "Разом у доларах США", "Курси валют станом на"],
+  tr: ["Gösterim para birimi", "Otomatik", "Dönüştürülen fiyatlar yaklaşık değerlerdir. Ödeme yalnızca ABD doları ile yapılır.", "ABD doları cinsinden toplam", "Döviz kuru tarihi"],
+  ar: ["عملة العرض", "تلقائي", "الأسعار بعد التحويل تقديرية. الدفع بالدولار الأمريكي فقط.", "الإجمالي بالدولار الأمريكي", "أسعار الصرف بتاريخ"],
+  hi: ["कीमतें दिखाने की मुद्रा", "स्वचालित", "दूसरी मुद्रा में दिखाई गई कीमतें अनुमानित हैं। भुगतान केवल अमेरिकी डॉलर में होता है।", "कुल राशि अमेरिकी डॉलर में", "विनिमय दरों की तारीख"],
+  bn: ["দাম দেখানোর মুদ্রা", "স্বয়ংক্রিয়", "অন্য মুদ্রায় দেখানো দাম আনুমানিক। পেমেন্ট শুধু মার্কিন ডলারে করা যাবে।", "মার্কিন ডলারে মোট", "বিনিময় হারের তারিখ"],
+  mr: ["किंमती दाखवण्याचे चलन", "स्वयंचलित", "दुसऱ्या चलनात दाखवलेल्या किंमती अंदाजे आहेत. पेमेंट फक्त अमेरिकी डॉलरमध्ये करता येते.", "अमेरिकी डॉलरमधील एकूण रक्कम", "विनिमय दरांची तारीख"],
+  te: ["ధరలు చూపే కరెన్సీ", "ఆటోమేటిక్", "మార్చిన ధరలు అంచనాలు మాత్రమే. చెల్లింపు అమెరికన్ డాలర్లలో మాత్రమే చేయాలి.", "అమెరికన్ డాలర్లలో మొత్తం", "మారకపు రేట్ల తేదీ"],
+  "zh-Hans": ["显示货币", "自动", "换算后的价格仅供参考。仅支持美元付款。", "总计（美元）", "汇率日期"],
+  "zh-Hant": ["顯示幣別", "自動", "換算後的價格僅供參考。僅接受美元付款。", "總計（美元）", "匯率日期"],
+  ja: ["表示通貨", "自動", "換算後の価格は目安です。お支払いは米ドルのみです。", "合計（米ドル）", "為替レートの基準日"],
+  ko: ["표시 통화", "자동", "환산 가격은 예상 금액입니다. 미국 달러로만 결제할 수 있습니다.", "합계(미국 달러)", "환율 기준일"],
+  da: ["Visningsvaluta", "Automatisk", "Omregnede priser er vejledende. Betaling sker kun i USD.", "I alt i USD", "Valutakurser pr."],
+  sv: ["Visningsvaluta", "Automatisk", "Omräknade priser är ungefärliga. Betalning sker endast i USD.", "Totalt i USD", "Växelkurser för"],
+  el: ["Νόμισμα προβολής", "Αυτόματα", "Οι τιμές μετά τη μετατροπή είναι ενδεικτικές. Η πληρωμή γίνεται μόνο σε δολάρια ΗΠΑ.", "Σύνολο σε δολάρια ΗΠΑ", "Ημερομηνία ισοτιμιών"],
+  ro: ["Moneda de afișare", "Automat", "Prețurile convertite sunt orientative. Plata se face doar în USD.", "Total în USD", "Cursuri de schimb din"],
+  hr: ["Valuta prikaza", "Automatski", "Preračunate cijene su okvirne. Plaćanje je moguće samo u američkim dolarima.", "Ukupno u američkim dolarima", "Tečajevi na dan"],
+  fi: ["Näyttövaluutta", "Automaattinen", "Muunnetut hinnat ovat arvioita. Maksu onnistuu vain Yhdysvaltain dollareissa.", "Yhteensä Yhdysvaltain dollareina", "Valuuttakurssien päivämäärä"],
+  bg: ["Валута за показване", "Автоматично", "Преизчислените цени са ориентировъчни. Плащането е само в щатски долари.", "Общо в щатски долари", "Валутни курсове към"],
+  sr: ["Валута приказа", "Аутоматски", "Прерачунате цене су оквирне. Плаћање је могуће само у америчким доларима.", "Укупно у америчким доларима", "Курсеви на дан"],
+  sk: ["Mena zobrazenia", "Automaticky", "Prepočítané ceny sú orientačné. Platiť možno iba v USD.", "Spolu v USD", "Výmenné kurzy ku dňu"],
+  sl: ["Valuta prikaza", "Samodejno", "Preračunane cene so okvirne. Plačilo je možno samo v ameriških dolarjih.", "Skupaj v ameriških dolarjih", "Menjalni tečaji na dan"],
+  id: ["Mata uang tampilan", "Otomatis", "Harga setelah konversi hanya perkiraan. Pembayaran hanya dalam USD.", "Total dalam USD", "Kurs per"],
+  th: ["สกุลเงินที่แสดง", "อัตโนมัติ", "ราคาที่แปลงแล้วเป็นราคาโดยประมาณ รับชำระเป็นดอลลาร์สหรัฐเท่านั้น", "ยอดรวมเป็นดอลลาร์สหรัฐ", "อัตราแลกเปลี่ยน ณ วันที่"],
+  vi: ["Đơn vị tiền tệ hiển thị", "Tự động", "Giá quy đổi chỉ mang tính tham khảo. Chỉ chấp nhận thanh toán bằng USD.", "Tổng cộng bằng USD", "Tỷ giá ngày"],
+  ms: ["Mata wang paparan", "Automatik", "Harga selepas penukaran ialah anggaran sahaja. Pembayaran hanya dalam USD.", "Jumlah dalam USD", "Kadar pertukaran pada"],
+  fil: ["Perang ipapakita", "Awtomatiko", "Tantiya lang ang mga presyong na-convert. Sa dolyar ng US lang maaaring magbayad.", "Kabuuan sa dolyar ng US", "Mga halaga ng palitan noong"],
+  hu: ["Megjelenített pénznem", "Automatikus", "Az átváltott árak tájékoztató jellegűek. Fizetni csak amerikai dollárban lehet.", "Összesen amerikai dollárban", "Az árfolyamok dátuma"],
+};
+
+export function currencyCopy(language) {
+  const [label, auto, note, total, rate] = Object.hasOwn(labels, language) ? labels[language] : labels.en;
+  return { label, auto, note, total, rate };
+}
