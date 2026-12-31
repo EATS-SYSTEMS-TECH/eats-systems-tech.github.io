@@ -9,6 +9,15 @@ const headers = {
   "access-control-allow-headers": "authorization,content-type,x-firebase-appcheck",
 };
 
+function staticLinks(locale) {
+  const local = HOME_TUTORIALS[locale];
+  return HOME_TUTORIALS.en.videoIds.map((_, index) => {
+    const language = local?.playlistId && local.videoIds[index] ? locale : "en";
+    const { videoIds, playlistId } = HOME_TUTORIALS[language];
+    return [language, `https://www.youtube.com/watch?v=${videoIds[index]}&list=${playlistId}`];
+  });
+}
+
 test("homepages use exact locale and episode, preserve static links and need no account", async t => {
   const { origin, browser } = await startSite(t);
   const page = await browser.newPage({ serviceWorkers: "block" });
@@ -38,23 +47,22 @@ test("homepages use exact locale and episode, preserve static links and need no 
   });
   await page.goto(origin + "/pt-br/");
   const cards = page.locator("#tutorial-videos a.tutorial-card");
+  const links = () => cards.evaluateAll(nodes => nodes.map(node => [node.hreflang, node.href]));
+  const expected = staticLinks("pt-BR");
   assert.deepEqual(requests, []);
-  assert.equal(await cards.nth(1).getAttribute("hreflang"), "en");
+  assert.deepEqual(await links(), expected);
   enabled = true;
   await page.reload();
-  await cards.nth(1).getByText("YouTube · PT-BR").waitFor();
+  await page.locator('#tutorial-videos a[href*="v=example_002&"]').getByText("YouTube · PT-BR").waitFor();
   assert.deepEqual(requests, [["/api/v1/tutorials/pt-BR", undefined, undefined]]);
-  assert.deepEqual(await cards.evaluateAll(nodes => nodes.map(node => node.hreflang)), ["en", "pt-BR", "en", "en", "pt-BR", "en"]);
-  assert.equal(await cards.nth(4).getAttribute("href"), "https://www.youtube.com/watch?v=example_005&list=PL_example_001");
+  expected[1] = ["pt-BR", "https://www.youtube.com/watch?v=example_002&list=PL_example_001"];
+  expected[4] = ["pt-BR", "https://www.youtube.com/watch?v=example_005&list=PL_example_001"];
+  assert.deepEqual(await links(), expected);
   assert.match(await cards.nth(1).getAttribute("aria-label"), /Reproduzir o vídeo · YouTube · português \(Brasil\)$/);
-  await page.goto(origin + "/fr/");
-  assert.match(await cards.nth(3).getAttribute("href"), new RegExp(HOME_TUTORIALS.fr.videoIds[3]));
-  assert.equal(await cards.nth(3).getAttribute("hreflang"), "fr");
-  assert.equal(await cards.nth(1).getAttribute("hreflang"), "en");
-  await page.goto(origin + "/he/");
-  assert.match(await cards.nth(3).getAttribute("href"), new RegExp(HOME_TUTORIALS.he.videoIds[3]));
-  assert.equal(await cards.nth(3).getAttribute("hreflang"), "he");
-  assert.equal(await cards.nth(0).getAttribute("hreflang"), "en");
+  for (const locale of ["fr", "he"]) {
+    await page.goto(origin + "/" + locale + "/");
+    assert.deepEqual(await links(), staticLinks(locale));
+  }
   assert.equal(requests.length, 3);
 });
 

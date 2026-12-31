@@ -17,11 +17,11 @@ export const HOME_TUTORIALS = {
   },
   he: {
     playlistId: 'PLWW_i-IkKDQg',
-    videoIds: ['', '', '', 'h58B8JzSgg0', '', ''],
+    videoIds: ['nbS8RYbvnkE', 'GqmUbazDe2A', 'CbbSuP6fQY4', 'h58B8JzSgg0', 'vQV_cf-rpF4', 'NG-fELK5jB0'],
   },
   ar: {
     playlistId: 'PLacz5w2BoXvw',
-    videoIds: ['', '', '', 'LmjgZNS3sDE', '', ''],
+    videoIds: ['elVFIEH_MjY', 'lwZMGHBGQAk', 'WFmvLsjYuic', 'LmjgZNS3sDE', 'vo7A3wIKS_w', 'y-y6TrG2KFQ'],
   },
   fr: {
     playlistId: 'PLQRXv03XFrUk',
