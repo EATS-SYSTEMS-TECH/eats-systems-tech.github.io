@@ -25,11 +25,11 @@ export const HOME_TUTORIALS = {
   },
   fr: {
     playlistId: 'PLQRXv03XFrUk',
-    videoIds: ['', '', '', 'q_SR6AYB3Po', '', ''],
+    videoIds: ['hYHFv5w0NPw', 'YnTTi1IGRhs', 'c_s8q9cI2OI', 'q_SR6AYB3Po', 'Khaj8gGNReM', 'Wr20Pv06k90'],
   },
   ja: {
     playlistId: 'PLaMWeIVloVvg',
-    videoIds: ['', '', '', 'Z29qK9F9LtY', '', ''],
+    videoIds: ['EieurMGGAP4', 'tUrl-g0ilU8', 'yUMNEUJsYTA', 'Z29qK9F9LtY', 'y97sfUftdDM', 'S9Ep0JDMGl0'],
   },
 };
 
